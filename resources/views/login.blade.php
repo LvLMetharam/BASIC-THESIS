@@ -4,101 +4,333 @@
     <meta charset="UTF-8">
     <title>Login | PulsePoint</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
         
         body {
             font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #fecaca, #fee2e2, #fef2f2);
+            min-height: 100vh;
         }
         
-        #pupils {
-            transition: transform 0.2s ease;
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
         }
         
-        #hands {
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }   
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px rgba(185, 28, 28, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(185, 28, 28, 0.6), 0 0 30px rgba(185, 28, 28, 0.4); }
+            100% { box-shadow: 0 0 5px rgba(185, 28, 28, 0.3); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transform: translateY(30px);
         }
         
-        .pulse {
-            animation: pulse 2s infinite;
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         
-        @keyframes pulse {
+        .hover-scale {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+        
+        .nav-item {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-item:hover::before {
+            left: 100%;
+        }
+        
+        .login-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border-left: 4px solid #b91c1c;
+        }
+        
+        .input-field {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid #F08A8A;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .input-field:focus {
+            border-bottom: 2px solid #b91c1c;
+            box-shadow: 0 5px 15px rgba(185, 28, 28, 0.1);
+        }
+        
+        .btn-login {
+            background: linear-gradient(to right, #8B0000, #b91c1c, #991b1b);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(185, 28, 28, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(185, 28, 28, 0.6);
+        }
+        
+        .btn-login:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(30deg);
+            transition: all 0.5s;
+        }
+        
+        .btn-login:hover:after {
+            left: 120%;
+        }
+        
+        .icon-container {
+            position: relative;
+            height: 140px;
+            margin-bottom: 10px;
+        }
+
+         .email-icon {
+            width: 100px;
+            height: 100px;
+        }
+
+        .password-icon {
+            width: 180px;  /* Adjust to your preference */
+            height: 150px; /* Adjust to your preference */
+        }
+        
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: all 0.5s ease;
+            filter: drop-shadow(0 5px 10px rgba(185, 28, 28, 0.3));
+        }
+
+        
+        
+        .input-icon.active {
+            opacity: 1;
+            animation: bounce 1s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(-50%) translateX(-50%);}
+            40% {transform: translateY(-55%) translateX(-50%);}
+            60% {transform: translateY(-53%) translateX(-50%);}
+        }
+        
+        .bg-gradient-radial {
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .blood-cell {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(185, 28, 28, 0.1);
+            animation: float 15s infinite linear;
+            z-index: 0;
+        }
+        
+        /* New hover effects */
+        .btn-social {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-social:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(185, 28, 28, 0.2);
+        }
+        
+        .btn-social::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.5s;
+        }
+        
+        .btn-social:hover::before {
+            left: 100%;
+        }
+        
+        .icon-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .icon-hover:hover {
+            transform: scale(1.2) rotate(5deg);
+            color: #b91c1c;
+        }
+        
+        .forgot-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .forgot-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #b91c1c;
+            transition: width 0.3s ease;
+        }
+        
+        .forgot-link:hover::after {
+            width: 100%;
+        }
+        
+        .remember-check {
+            accent-color: #b91c1c;
+            transition: all 0.3s ease;
+        }
+        
+        .remember-check:hover {
+            transform: scale(1.2);
+        }
+        
+        .pulse-icon {
+            animation: pulse-icon 2s infinite;
+        }
+        
+        @keyframes pulse-icon {
             0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
     </style>
 </head>
-<body class="bg-white text-gray-800 font-sans">
+<body class="text-gray-800 font-sans">
+
+    <!-- Animated blood cells in background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-20 h-20 bg-[#b91c1c] opacity-10 rounded-full pulse-glow"></div>
+        <div class="absolute bottom-40 right-20 w-16 h-16 bg-[#b91c1c] opacity-10 rounded-full pulse-glow" style="animation-delay: 0.5s;"></div>
+        <div class="absolute top-1/3 right-1/4 w-24 h-24 bg-[#b91c1c] opacity-10 rounded-full pulse-glow" style="animation-delay: 1s;"></div>
+        <div class="absolute bg-gradient-radial w-full h-full"></div>
+        
+        <!-- Blood cells will be generated by JavaScript -->
+    </div>
 
     <!-- Navbar -->
-    <nav class="w-full flex justify-between items-center px-8 py-4 shadow-sm">
+    <nav class="w-full flex justify-between items-center px-8 py-4 bg-white/90 backdrop-blur-sm z-10 relative shadow-md">
         <!-- Logo -->
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-[#b91c1c] flex items-center justify-center rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 22s8-4.5 8-11a8 8 0 10-16 0c0 6.5 8 11 8 11z"/>
-                </svg>
+            <div class="w-10 h-10 bg-[#b91c1c] flex items-center justify-center rounded-full pulse-glow">
+                <img src="/gallery/character.png" alt="PulsePoint Logo" class="h-6 w-6 object-contain">
             </div>
-            <span class="font-bold text-xl text-[#b91c1c]">PulsePoint</span>
+            <span class="font-bold text-2xl text-[#b91c1c]">PulsePoint</span>
         </div>
 
-        <!-- Nav links -->
+        <!-- Nav links with icons -->
         <div class="hidden md:flex gap-6 items-center">
-            <a href="{{ url('/') }}"class="hover:text-[#b91c1c]">Home</a>
-            <a href="#" class="hover:text-[#b91c1c]">Blogs</a>
-            <a href="#" class="hover:text-[#b91c1c]">Need Blood</a>
-            <a href="#" class="hover:text-[#b91c1c]">Donate Blood</a>
-        </div>
-
-        <!-- Buttons -->
-        <div class="flex gap-3">
-            <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-white bg-[#b91c1c] rounded hover:bg-[#991b1b]">Login</a>
-            <a href="{{ route('signup.form') }}" class="px-4 py-2 text-sm font-medium border border-[#b91c1c] text-[#b91c1c] rounded hover:bg-[#b91c1c] hover:text-white">Sign-up</a>
+            <a href="{{ url('/') }}" class="nav-link hover:text-[#b91c1c] font-medium flex items-center gap-2">
+                <i class="fas fa-home icon-hover"></i> Home
+            </a>
+        
         </div>
     </nav>
 
-   <!-- Login Card -->
-<div class="flex items-center justify-center min-h-screen">
-    <div class="bg-[#fee2e2] border border-[#b91c1c]/40 p-8 rounded-md w-full max-w-sm shadow-md">
-        <h2 class="text-center text-lg font-bold text-[#b91c1c] mb-2">LOGIN</h2>
+   <!-- Login Section -->
+<div class="flex items-center justify-center min-h-screen py-8 z-10 relative px-4">
+    <div class="login-card rounded-2xl shadow-2xl overflow-hidden p-10 w-full max-w-md slide-up">
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-4">
+                <div class=" items-center justify-center">
+            
+                </div>
+            </div>
+            <h2 class="text-3xl font-bold text-[#b91c1c] mb-2 flex items-center justify-center gap-2">
+                <i class="fas fa-sign-in-alt"></i> Welcome Back!
+            </h2>
+            <p class="text-gray-600 flex items-center justify-center gap-2">
+                <i class="fas fa-hand-wave"></i> Sign in to your PulsePoint account
+            </p>
+        </div>
         
-        <!-- Character SVG -->
-        <div class="flex justify-center mb-4 pulse">
-            <svg id="login-character" width="160" height="160" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-                <!-- Body with black pixel outline -->
-                <path d="M0 0 C6.6 0 13.2 0 20 0 C20 6.6 20 13.2 20 20 C23.3 20 26.6 20 30 20 C30 26.6 30 33.2 30 40 C33.3 40 36.6 40 40 40 C40 46.6 40 53.2 40 60 C43.3 60 46.6 60 50 60 C50 63.3 50 66.6 50 70 C53.3 70 56.6 70 60 70 C60 76.6 60 83.2 60 90 C63.3 90 66.6 90 70 90 C70 93.3 70 96.6 70 100 C73.3 100 76.6 100 80 100 C80 103.3 80 106.6 80 110 C83.3 110 86.6 110 90 110 C90 116.6 90 123.2 90 130 C93.3 130 96.6 130 100 130 C100 133.3 100 136.6 100 140 C103.3 140 106.6 140 110 140 C110 143.3 110 146.6 110 150 C113.3 150 116.6 150 120 150 C120 153.3 120 156.6 120 160 C123.3 160 126.6 160 130 160 C130 163.3 130 166.6 130 170 C133.3 170 136.6 170 140 170 C140 173.3 140 176.6 140 180 C143.3 180 146.6 180 150 180 C150 186.6 150 193.2 150 200 C153.3 200 156.6 200 160 200 C160 219.8 160 239.6 160 260 C156.7 260 153.4 260 150 260 C150 263.3 150 266.6 150 270 C146.7 270 143.4 270 140 270 C140 273.3 140 276.6 140 280 C136.7 280 133.4 280 130 280 C130 283.3 130 286.6 130 290 C126.7 290 123.4 290 120 290 C120 293.3 120 296.6 120 300 C47.4 300 -25.2 300 -100 300 C-100 296.7 -100 293.4 -100 290 C-103.3 290 -106.6 290 -110 290 C-110 286.7 -110 283.4 -110 280 C-113.3 280 -116.6 280 -120 280 C-120 276.7 -120 273.4 -120 270 C-123.3 270 -126.6 270 -130 270 C-130 266.7 -130 263.4 -130 260 C-133.3 260 -136.6 260 -140 260 C-140 240.2 -140 220.4 -140 200 C-136.7 200 -133.4 200 -130 200 C-130 193.4 -130 186.8 -130 180 C-126.7 180 -123.4 180 -120 180 C-120 176.7 -120 173.4 -120 170 C-116.7 170 -113.4 170 -110 170 C-110 166.7 -110 163.4 -110 160 C-106.7 160 -103.4 160 -100 160 C-100 156.7 -100 153.4 -100 150 C-96.7 150 -93.4 150 -90 150 C-90 146.7 -90 143.4 -90 140 C-86.7 140 -83.4 140 -80 140 C-80 136.7 -80 133.4 -80 130 C-76.7 130 -73.4 130 -70 130 C-70 123.4 -70 116.8 -70 110 C-66.7 110 -63.4 110 -60 110 C-60 106.7 -60 103.4 -60 100 C-56.7 100 -53.4 100 -50 100 C-50 96.7 -50 93.4 -50 90 C-46.7 90 -43.4 90 -40 90 C-40 83.4 -40 76.8 -40 70 C-36.7 70 -33.4 70 -30 70 C-30 66.7 -30 63.4 -30 60 C-26.7 60 -23.4 60 -20 60 C-20 53.4 -20 46.8 -20 40 C-16.7 40 -13.4 40 -10 40 C-10 33.4 -10 26.8 -10 20 C-6.7 20 -3.4 20 0 20 C0 13.4 0 6.8 0 0 Z" fill="#E11D39" stroke="#141414" stroke-width="10" transform="translate(150,10)"/>
-                <!-- Cute black eyes with pixel outline -->
-                
-                
-                <!-- Pupils: slightly lighter black, bigger, moveable, with highlight for cuteness -->
-                <ellipse id="pupil-left" cx="110" cy="180" rx="20" ry="20" fill="#222"/>
-                <ellipse id="pupil-right" cx="210" cy="180" rx="20" ry="20" fill="#222"/>
-                <ellipse cx="113" cy="170" rx="8" ry="8" fill="#fff" opacity="0.7"/>
-                <ellipse cx="213" cy="170" rx="8" ry="8" fill="#fff" opacity="0.7"/>
-                <!-- Smile: small at first, will animate width -->
-                <path id="smile" d="M148 210 Q160 213 172 210" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <!-- Hands (for covering eyes) -->
-                <g id="hands" opacity="0">
-                    <rect x="70" y="150" width="32" height="22" fill="#141414" rx="6"/>
-                    <rect x="218" y="150" width="32" height="22" fill="#141414" rx="6"/>
-                </g>
-            </svg>
+        <!-- Icon container with animated icons -->
+        <div class="icon-container">
+            <img src="/gallery/icneutrallogin.gif" class="input-icon email-icon active" alt="Email icon">
+            <img src="/gallery/charactersamaypassulit.gif" class="input-icon password-icon" alt="Password icon">
         </div>
 
         <!-- Flash Message -->
         @if (session('status'))
-            <div class="bg-green-100 text-green-700 p-2 rounded mb-4 text-sm">
-                {{ session('status') }}
+            <div class="bg-green-100 text-green-700 p-4 rounded-lg mb-6 text-sm border-l-4 border-green-500 flex items-center">
+                <i class="fas fa-check-circle mr-2"></i> {{ session('status') }}
             </div>
         @endif
 
         <!-- Validation Errors -->
         @if ($errors->any())
-            <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm">
-                <ul>
+            <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-6 text-sm border-l-4 border-red-500">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-circle mr-2"></i>
+                    <span>Please fix the following errors:</span>
+                </div>
+                <ul class="mt-2 ml-5 list-disc">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -107,81 +339,173 @@
         @endif
 
         <!-- Form -->
-        <form method="POST" action="{{ route('login') }}" class="space-y-4">
+        <form method="POST" action="{{ route('login') }}" class="space-y-6">
             @csrf
-            <div>
-                <input type="email" name="email" placeholder="Email"
-                       class="w-full px-3 py-2 border-b border-gray-400 bg-transparent focus:outline-none focus:border-[#b91c1c]" required />
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-[#b91c1c]">
+                    <i class="far fa-envelope text-lg"></i>
+                </div>
+                <input type="email" name="email" placeholder="Email address"
+                       class="w-full pl-12 pr-4 py-4 input-field focus:outline-none rounded-lg" required />
+                <div class="absolute right-3 top-4 text-gray-400">
+                    <i class="fas fa-user-circle"></i>
+                </div>
             </div>
-            <div>
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-[#b91c1c]">
+                    <i class="fas fa-lock text-lg"></i>
+                </div>
                 <input type="password" name="password" placeholder="Password"
-                       class="w-full px-3 py-2 border-b border-gray-400 bg-transparent focus:outline-none focus:border-[#b91c1c]" required />
+                       class="w-full pl-12 pr-4 py-4 input-field focus:outline-none rounded-lg" required />
+                <div class="absolute right-3 top-4 text-gray-400">
+                    <i class="fas fa-eye-slash cursor-pointer" id="togglePassword"></i>
+                </div>
             </div>
 
+           
+
             <button type="submit"
-                    class="w-full py-2 bg-[#b91c1c] hover:bg-[#991b1b] text-white rounded mt-4">
-                Log In
+                    class="w-full py-4 btn-login text-white rounded-xl font-semibold text-lg hover-scale flex items-center justify-center gap-2">
+                <i class="fas fa-sign-in-alt"></i> Log In
             </button>
         </form>
 
-        <div class="text-sm text-center mt-4">
-            <a href="#" class="text-gray-600 hover:text-[#b91c1c]">Forgot Password?</a>
+        <div class="relative my-6">
+            <div class="absolute inset-0 flex items-center">
+                
+            </div>
+            
         </div>
 
-        <div class="text-sm text-center mt-2 text-gray-600">
-            New to PulsePoint? 
-           <a href="{{ route('signup.form') }}" class="text-[#b91c1c] font-semibold hover:underline">Sign up</a>
+       
+
+        
+            <p class="text-gray-600 flex items-center justify-center gap-2">
+                <i class="fas fa-user-plus"></i> Don't have an account?
+            </p>
+            <a href="{{ route('signup.form') }}" class="inline-block mt-3 px-6 py-3 border-2 border-[#b91c1c] text-[#b91c1c] rounded-xl font-semibold hover:bg-[#b91c1c] hover:text-white transition-all duration-300 hover-scale flex items-center justify-center gap-2">
+                <i class="fas fa-user-edit"></i> Create Account
+            </a>
         </div>
     </div>
 </div>
 
+<!-- Footer -->
+<footer class="text-center py-6 text-gray-600 text-sm relative z-10">
+    <div class="flex justify-center gap-6 mb-4">
+        <a href="#" class="icon-hover"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="icon-hover"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="icon-hover"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="icon-hover"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p>© 2024 PulsePoint. All rights reserved.</p>
+</footer>
+
+<!-- Notification -->
+<div id="notification" class="notification bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
+    <i class="fas fa-check-circle mr-2"></i>
+    <span id="notificationText">Action completed successfully!</span>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const usernameInput = document.querySelector('input[name="email"]');
+  const emailInput = document.querySelector('input[name="email"]');
   const passwordInput = document.querySelector('input[name="password"]');
-  const pupilLeft = document.getElementById('pupil-left');
-  const pupilRight = document.getElementById('pupil-right');
-  const hands = document.getElementById('hands');
-  const smile = document.getElementById('smile');
-  // Eye bounds
-  const eyeLeft = { cx: 110, cy: 170, rx: 8, ry: 10 };
-  const eyeRight = { cx: 210, cy: 170, rx: 8, ry: 10 };
-
-  function moveEyesAndSmile() {
-    const val = usernameInput.value;
-    // Horizontal movement: -8 to +8
-    let dx = Math.max(-8, Math.min(8, (val.length - 8)));
-    // Vertical movement: look up for @, else center
-    let dy = val.includes('@') ? -6 : 0;
-    pupilLeft.setAttribute('cx', eyeLeft.cx + dx);
-    pupilLeft.setAttribute('cy', eyeLeft.cy + 10 + dy);
-    pupilRight.setAttribute('cx', eyeRight.cx + dx);
-    pupilRight.setAttribute('cy', eyeRight.cy + 10 + dy);
-
-    // Smile widens as email gets longer (min 20, max 60)
-    let smileWidth = Math.min(60, 20 + val.length * 2);
-    let left = 160 - smileWidth / 2;
-    let right = 160 + smileWidth / 2;
-    // Smile height increases a bit for extra cuteness
-    let smileHeight = 13 + Math.min(7, val.length / 4);
-    smile.setAttribute('d', `M${left} 210 Q160 ${210 + smileHeight} ${right} 210`);
-  }
-
-  usernameInput.addEventListener('input', moveEyesAndSmile);
-  usernameInput.addEventListener('focus', moveEyesAndSmile);
-  usernameInput.addEventListener('blur', function() {
-    pupilLeft.setAttribute('cx', eyeLeft.cx);
-    pupilLeft.setAttribute('cy', eyeLeft.cy + 10);
-    pupilRight.setAttribute('cx', eyeRight.cx);
-    pupilRight.setAttribute('cy', eyeRight.cy + 10);
-    smile.setAttribute('d', `M148 210 Q160 213 172 210`);
+  const emailIcon = document.querySelector('.email-icon');
+  const passwordIcon = document.querySelector('.password-icon');
+  const togglePassword = document.getElementById('togglePassword');
+  
+  // Create animated blood cells in background
+  createBloodCells();
+  
+  // Slide-up animation for login card
+  const loginCard = document.querySelector('.slide-up');
+  setTimeout(() => {
+    loginCard.style.opacity = '1';
+    loginCard.style.transform = 'translateY(0)';
+  }, 100);
+  
+  // Switch to email icon when email input is focused
+  emailInput.addEventListener('focus', function() {
+    emailIcon.classList.add('active');
+    passwordIcon.classList.remove('active');
   });
-
+  
+  // Switch to password icon when password input is focused
   passwordInput.addEventListener('focus', function() {
-    hands.setAttribute('opacity', '1');
+    emailIcon.classList.remove('active');
+    passwordIcon.classList.add('active');
   });
-  passwordInput.addEventListener('blur', function() {
-    hands.setAttribute('opacity', '0');
+  
+  // If user goes back to email input, switch icon again
+  emailInput.addEventListener('blur', function() {
+    if (passwordInput !== document.activeElement) {
+      emailIcon.classList.add('active');
+      passwordIcon.classList.remove('active');
+    }
+  });
+  
+  // Toggle password visibility
+  togglePassword.addEventListener('click', function() {
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text';
+      this.classList.remove('fa-eye-slash');
+      this.classList.add('fa-eye');
+    } else {
+      passwordInput.type = 'password';
+      this.classList.remove('fa-eye');
+      this.classList.add('fa-eye-slash');
+    }
+  });
+  
+  // Function to create floating blood cells in background
+  function createBloodCells() {
+    const container = document.querySelector('.fixed.inset-0');
+    const cellCount = 12;
+    
+    for (let i = 0; i < cellCount; i++) {
+      const cell = document.createElement('div');
+      cell.classList.add('blood-cell');
+      
+      // Random properties for each cell
+      const size = Math.random() * 40 + 10;
+      const left = Math.random() * 100;
+      const animationDelay = Math.random() * 15;
+      const animationDuration = Math.random() * 20 + 15;
+      
+      cell.style.width = `${size}px`;
+      cell.style.height = `${size}px`;
+      cell.style.left = `${left}%`;
+      cell.style.animationDelay = `${animationDelay}s`;
+      cell.style.animationDuration = `${animationDuration}s`;
+      
+      container.appendChild(cell);
+    }
+  }
+  
+  // Add hover effects to interactive elements
+  const hoverElements = document.querySelectorAll('.hover-scale');
+  
+  hoverElements.forEach(element => {
+    element.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-5px) scale(1.02)';
+    });
+    
+    element.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0) scale(1)';
+    });
+  });
+  
+  // Add effects to social buttons
+  const socialButtons = document.querySelectorAll('.btn-social');
+  socialButtons.forEach(button => {
+    button.addEventListener('mouseenter', function() {
+      this.querySelector('i').style.transform = 'scale(1.2)';
+    });
+    
+    button.addEventListener('mouseleave', function() {
+      this.querySelector('i').style.transform = 'scale(1)';
+    });
   });
 });
 </script>

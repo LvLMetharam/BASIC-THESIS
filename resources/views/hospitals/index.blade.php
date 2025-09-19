@@ -188,7 +188,7 @@
                 <div class="flex items-center gap-4">
                     <!-- Back Button -->
                     <button onclick="goBack()" class="back-btn flex items-center gap-2 px-4 py-2 text-[#b91c1c] hover:bg-[#fee2e2] rounded-full transition-all">
-                        <i class="fas fa-arrow-left text-lg"></i>
+                            <i class="fas fa-arrow-left text-lg"></i>
                         <span class="hidden sm:inline">Back</span>
                     </button>
                     
@@ -611,11 +611,7 @@ function updateStats() {
     }
 
     function goBack() {
-      if (history.length > 1) {
-        history.back();
-      } else {
-        window.location.href = '/';
-      }
+      window.location.href = '/healthcare/dashboard';
     }
 
     function refreshData() {

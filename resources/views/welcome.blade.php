@@ -246,15 +246,11 @@
                 <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Home">
                     <i class="fas fa-home mr-1"></i> Home
                 </a>
-                <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="About Us">
-                    <i class="fas fa-info-circle mr-1"></i> About
-                </a>
+                
                 <a href="{{ route('hospitals.centers') }}" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Find Donation Centers">
                     <i class="fas fa-map-marker-alt mr-1"></i> Locations
                 </a>
-                <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Blog & Articles">
-                    <i class="fas fa-newspaper mr-1"></i> Blog
-                </a>
+               
                 <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Contact Us">
                     <i class="fas fa-envelope mr-1"></i> Contact
                 </a>
@@ -336,7 +332,11 @@
                             <img src="{{ asset('gallery/img3.png') }}">
                             <div class="cube-title">Did you know that?</div>
                         </div>
-                        
+                        <div class="cube-face cube-face-left">
+                            <div class="cube-face-number">4</div>
+                            <img src="{{ asset('gallery/poster4.jpeg') }}">
+                            <div class="cube-title">Did you know that?</div>
+                        </div>
                     </div>
                 </div>
                 

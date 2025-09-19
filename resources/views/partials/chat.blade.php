@@ -14,7 +14,7 @@
 
         <!-- Chat toggle button as image -->
         <button id="chatbot-toggle" class="p-0 border-none bg-transparent cursor-pointer">
-            <img src="{{ asset('gallery/chatbot.png') }}" alt="Chatbot" class="w-16 h-16 rounded-full shadow-lg hover:shadow-xl transition">
+            <img src="{{ asset('gallery/bloopichat.png') }}" alt="Chatbot" class="w-16 h-16 rounded-full shadow-lg hover:shadow-xl transition">
         </button>
 
         <!-- Chat window -->
