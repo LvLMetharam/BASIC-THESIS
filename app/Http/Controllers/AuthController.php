@@ -3,9 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth; 
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -16,24 +14,37 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        $request->validate([
             'email' => 'required|email',
             'password' => 'required',
+            'g-recaptcha-response' => 'required|captcha',
+        ], [
+            'g-recaptcha-response.required' => 'Please complete the reCAPTCHA.',
+            'g-recaptcha-response.captcha' => 'reCAPTCHA verification failed. Please try again.',
         ]);
+
+        $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+
+            if (! Auth::user()->hasVerifiedEmail()) {
+                return redirect()->route('verification.notice')
+                    ->with('status', 'Please verify your email address first.');
+            }
 
             if (Auth::user()->role === 'donor') {
                 return redirect()->route('donor.dashboard');
             } elseif (Auth::user()->role === 'healthcare') {
                 return redirect()->route('healthcare.dashboard');
             }
+
+            return redirect()->route('home');
         }
 
         return back()->withErrors([
             'email' => 'Invalid login credentials.',
-        ]);
+        ])->withInput();
     }
 
     public function logout(Request $request)
@@ -45,4 +56,3 @@ class AuthController extends Controller
         return redirect()->route('login');
     }
 }
-

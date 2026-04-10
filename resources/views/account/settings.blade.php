@@ -1,417 +1,333 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Account Settings | PulsePoint</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-            min-height: 100vh;
-            color: #374151;
-            position: relative;
-            overflow-x: hidden;
-        }
-        
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 25%);
-            z-index: -1;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .pulse-glow {
-            animation: pulse-glow 3s infinite;
-        }   
-        
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 10px rgba(185, 28, 28, 0.3); }
-            50% { box-shadow: 0 0 20px rgba(185, 28, 28, 0.5); }
-            100% { box-shadow: 0 0 10px rgba(185, 28, 28, 0.3); }
-        }
-        
-        .slide-up {
-            animation: slideUp 0.8s ease-out forwards;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        
-        @keyframes slideUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .hover-scale {
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        }
-        
-        .hover-scale:hover {
-            transform: translateY(-5px) scale(1.02);
-        }
-        
-        .settings-card {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            border: 1px solid rgba(185, 28, 28, 0.2);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        }
-        
-        .input-field {
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(185, 28, 28, 0.2);
-            color: #374151;
-        }
-        
-        .input-field:focus {
-            border-color: #b91c1c;
-            box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2);
-        }
-        
-        .btn-primary {
-            background: linear-gradient(to right, #8B0000, #b91c1c, #991b1b);
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(185, 28, 28, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(185, 28, 28, 0.4);
-        }
-        
-        .btn-primary:after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 20%;
-            height: 200%;
-            background: rgba(255,255,255,0.3);
-            transform: rotate(30deg);
-            transition: all 0.5s;
-        }
-        
-        .btn-primary:hover:after {
-            left: 120%;
-        }
-        
-        .profile-picture {
-            transition: all 0.5s ease;
-            border: 3px solid rgba(185, 28, 28, 0.2);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .profile-picture:hover {
-            border-color: #b91c1c;
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
-        }
-        
-        .file-upload {
-            position: relative;
-            overflow: hidden;
-            display: inline-block;
-            cursor: pointer;
-        }
-        
-        .file-input {
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0;
-            cursor: pointer;
-            width: 100%;
-            height: 100%;
-        }
-        
-        .icon-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .icon-hover:hover {
-            transform: scale(1.2);
-            color: #b91c1c;
-        }
-        
-        .tab-button {
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .tab-button::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background: #b91c1c;
-            transition: width 0.3s ease;
-        }
-        
-        .tab-button.active::after {
-            width: 100%;
-        }
-        
-        .tab-button:hover::after {
-            width: 100%;
-        }
-        
-        .back-btn {
-            transition: all 0.3s ease;
-        }
-        
-        .back-btn:hover {
-            transform: translateX(-5px);
-        }
-        
-        .role-badge {
-            transition: all 0.3s ease;
-            background: linear-gradient(to right, #8B0000, #b91c1c);
-        }
-        
-        .role-badge:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(185, 28, 28, 0.2);
-        }
-        
-        .premium-glow {
-            box-shadow: 0 0 30px rgba(185, 28, 28, 0.15);
-        }
-        
-        .floating-shapes {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: -1;
-            overflow: hidden;
-        }
-        
-        .shape {
-            position: absolute;
-            opacity: 0.1;
-            background: linear-gradient(45deg, #b91c1c, #8B0000);
-            border-radius: 50%;
-        }
-        
-        .shape:nth-child(1) {
-            width: 200px;
-            height: 200px;
-            top: -100px;
-            left: -100px;
-            animation: float 15s infinite ease-in-out;
-        }
-        
-        .shape:nth-child(2) {
-            width: 150px;
-            height: 150px;
-            bottom: -75px;
-            right: -75px;
-            animation: float 18s infinite ease-in-out reverse;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(5deg); }
-        }
-        
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(185, 28, 28, 0.15);
-        }
-    </style>
-</head>
-<body class="font-sans">
+@extends('layouts.app')
 
-    <!-- Floating shapes in background -->
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
+@section('title', 'Account Settings')
+
+@push('styles')
+<style>
+    nav.bg-red-600 { display: none !important; }
+</style>
+@endpush
+
+@section('content')
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(to bottom, #fecaca, #fee2e2, #fef2f2);
+        min-height: 100vh;
+        margin: 0; padding: 0;
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23b91c1c" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+    }
+    .pulse-glow { animation: pulse-glow 2s infinite; }
+    @keyframes pulse-glow {
+        0%   { box-shadow: 0 0 5px rgba(185,28,28,0.3); }
+        50%  { box-shadow: 0 0 20px rgba(185,28,28,0.6), 0 0 30px rgba(185,28,28,0.4); }
+        100% { box-shadow: 0 0 5px rgba(185,28,28,0.3); }
+    }
+    .slide-up { animation: slideUp 0.6s ease-out forwards; opacity: 0; transform: translateY(30px); }
+    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+    .nav-item { position: relative; overflow: hidden; }
+    .nav-item::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+    .nav-item:hover::before { left: 100%; }
+    .glass-strong {
+        background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+        backdrop-filter: saturate(180%) blur(16px);
+        border: 1px solid rgba(255,255,255,0.6);
+    }
+    .bg-gradient-radial { background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%); }
+    .logout-btn { position: relative; overflow: hidden; }
+    .logout-btn::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+    .logout-btn:hover::before { left: 100%; }
+    .notif-box { width: 420px; max-width: 90vw; }
+    .nav-active { background: white; color: #b91c1c; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+    .settings-card { background: linear-gradient(135deg, #ffffff 0%, #fff1f2 100%); border-left: 5px solid #b91c1c; }
+    .settings-card-plain { background: linear-gradient(135deg, #ffffff 0%, #fff7f7 100%); border: 1px solid #fecaca; }
+    .input-field { border: 1px solid #fca5a5; transition: all 0.3s ease; background: white; }
+    .input-field:focus { outline: none; border-color: #b91c1c; box-shadow: 0 0 0 3px rgba(185,28,28,0.15); }
+    .tab-btn { position: relative; transition: all 0.3s ease; border-bottom: 3px solid transparent; color: #6b7280; }
+    .tab-btn.active { color: #b91c1c; border-bottom-color: #b91c1c; }
+    .btn-save { background: linear-gradient(to right, #b91c1c, #991b1b); transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn-save::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+    .btn-save:hover::before { left: 100%; }
+    .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(185,28,28,0.35); }
+</style>
+
+@php
+    $freshUser = Auth::user()->fresh();
+@endphp
+
+<div class="min-h-screen m-0 p-0">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white opacity-10 rounded-full pulse-glow"></div>
+        <div class="absolute bottom-40 right-20 w-16 h-16 bg-white opacity-10 rounded-full pulse-glow" style="animation-delay:0.5s"></div>
+        <div class="absolute top-1/3 right-1/4 w-24 h-24 bg-white opacity-10 rounded-full pulse-glow" style="animation-delay:1s"></div>
+        <div class="absolute bg-gradient-radial w-full h-full"></div>
     </div>
 
-    <!-- Back Button -->
-    <div class="container mx-auto px-4 py-6">
-        <a href="{{ url()->previous() }}" class="back-btn inline-flex items-center text-[#b91c1c] font-semibold hover:text-[#8B0000] transition-all">
-            <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
-        </a>
-    </div>
+    <header class="bg-white shadow-md sticky top-0 z-50 w-screen">
+        <div class="w-full px-6 py-4 flex justify-between items-center max-w-none">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-[#b91c1c] flex items-center justify-center rounded-full pulse-glow">
+                    <img src="{{ asset('gallery/character.png') }}" alt="B.A.S.I.C Logo" class="h-8 w-8 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-[#b91c1c]">B.A.S.I.C</h1>
+                    <p class="text-sm text-gray-600">Healthcare Dashboard</p>
+                </div>
+            </div>
 
-    <!-- Main Content -->
-    <div class="container mx-auto px-4 py-8 max-w-5xl">
-        <div class="text-center mb-10 slide-up">
-            <h1 class="text-4xl font-bold text-[#b91c1c] mb-4 flex items-center justify-center gap-3">
-                <i class="fas fa-user-cog"></i> Account Settings
-            </h1>
-            <p class="text-gray-600 text-lg">Manage your profile and security preferences</p>
-        </div>
+            <div class="flex items-center gap-4 relative">
+                <div class="hidden md:block text-right">
+                    <p class="text-sm text-gray-600">Welcome back,</p>
+                    <p class="font-semibold text-gray-800">{{ $freshUser->name }}</p>
+                </div>
 
-        <!-- Profile Card -->
-        <div class="settings-card rounded-2xl overflow-hidden p-8 mb-10 slide-up premium-glow" style="animation-delay: 0.1s;">
-            <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
-                <!-- Profile Picture -->
+                <div id="headerAvatar"
+                     class="w-10 h-10 bg-[#fee2e2] rounded-full flex items-center justify-center border-2 border-[#b91c1c] shadow-md pulse-glow">
+                    <i class="fas fa-user-md text-[#b91c1c] text-lg"></i>
+                </div>
+
+                @php $notifCount = ($expiredCount ?? 0) + ($expiringSoonCount ?? 0); @endphp
+
                 <div class="relative">
-                    @if($user->profile_picture)
-                        <img src="{{ asset('storage/'.$user->profile_picture) }}" 
-                             class="w-32 h-32 rounded-full object-cover profile-picture shadow-lg">
-                    @else
-                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#f8bebe] to-[#fecaca] flex items-center justify-center text-gray-500 profile-picture shadow-lg">
-                            <i class="fas fa-user text-4xl"></i>
+                    <button id="healthNotifBtn" type="button"
+                        class="relative w-11 h-11 rounded-full bg-white border-2 border-[#b91c1c] text-[#b91c1c] flex items-center justify-center shadow-md hover:bg-red-50 transition">
+                        <i class="fas fa-bell text-lg"></i>
+                        @if($notifCount > 0)
+                            <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">
+                                {{ $notifCount }}
+                            </span>
+                        @endif
+                    </button>
+                    <div id="healthNotifBox"
+                        class="notif-box hidden absolute right-0 top-full mt-3 bg-white rounded-2xl shadow-2xl border border-red-100 z-50 overflow-hidden">
+                        <div class="px-4 py-4 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] text-white">
+                            <h3 class="font-bold text-lg">Blood Inventory Alerts</h3>
+                            <p class="text-sm text-red-100">Expired and expiring blood notifications</p>
                         </div>
-                    @endif
-                    
-                    <!-- Upload Badge -->
-                    <div class="absolute -bottom-2 -right-2 bg-[#b91c1c] text-white rounded-full p-2 shadow-lg cursor-pointer file-upload" title="Change profile picture">
-                        <i class="fas fa-camera"></i>
-                        <input type="file" name="profile_picture" class="file-input" id="profile-upload">
+                        <div class="max-h-[420px] overflow-y-auto">
+                            @if(($expiredCount ?? 0) > 0)
+                                <div class="p-4 border-b">
+                                    <h4 class="font-semibold text-red-700 mb-3">⚠ Expired Blood</h4>
+                                    @foreach($expiredBatches ?? [] as $batch)
+                                        <div class="p-3 mb-3 rounded-xl bg-red-50 border border-red-100">
+                                            <p class="font-semibold text-red-700">{{ $batch->hospital_name ?? 'Hospital' }}</p>
+                                            <p class="text-sm text-gray-700">{{ $batch->blood_type }} • {{ $batch->quantity }} unit(s)</p>
+                                            <p class="text-xs text-gray-500">Expired on {{ \Carbon\Carbon::parse($batch->expiry_date)->format('M d, Y') }}</p>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
+                            @if(($expiringSoonCount ?? 0) > 0)
+                                <div class="p-4">
+                                    <h4 class="font-semibold text-yellow-700 mb-3">⏳ Expiring Soon</h4>
+                                    @foreach($expiringSoonBatches ?? [] as $batch)
+                                        <div class="p-3 mb-3 rounded-xl bg-yellow-50 border border-yellow-100">
+                                            <p class="font-semibold text-yellow-700">{{ $batch->hospital_name ?? 'Hospital' }}</p>
+                                            <p class="text-sm text-gray-700">{{ $batch->blood_type }} • {{ $batch->quantity }} unit(s)</p>
+                                            <p class="text-xs text-gray-500">Expires on {{ \Carbon\Carbon::parse($batch->expiry_date)->format('M d, Y') }}</p>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
+                            @if($notifCount === 0)
+                                <div class="p-4 text-sm text-gray-500">No blood inventory alerts right now.</div>
+                            @endif
+                        </div>
                     </div>
                 </div>
-                
-                <!-- User Info -->
-                <div class="text-center md:text-left flex-1">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-2 flex items-center justify-center md:justify-start gap-2">
-                        <i class="fas fa-user text-[#b91c1c]"></i> {{ $user->name }}
-                    </h2>
-                    <p class="text-gray-600 mb-3 flex items-center justify-center md:justify-start gap-2">
-                        <i class="fas fa-envelope"></i> {{ $user->email }}
+
+                <form action="{{ route('logout') }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit"
+                        class="logout-btn flex items-center gap-2 px-4 py-2 bg-[#b91c1c] text-white rounded-full hover:bg-[#991b1b] transition-all duration-300 hover:shadow-lg"
+                        onclick="return confirm('Are you sure you want to logout?')">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-[#b91c1c] shadow-2xl relative z-10 w-screen">
+        <div class="w-full px-6 max-w-none">
+            <div class="flex justify-center space-x-8 py-6">
+                <a href="{{ route('healthcare.dashboard') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-home text-lg"></i> Dashboard
+                </a>
+                <a href="{{ route('inventory') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-vials text-lg"></i> Blood Bank Inventory
+                </a>
+                <a href="{{ route('healthcare.analytics') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-vials text-lg"></i>
+                    Analytics
+                </a>
+                <a href="{{ route('healthcare.schedules') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-calendar-days text-lg"></i> View Schedules
+                </a>
+                <a href="{{ route('donors.index') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-users text-lg"></i> Donor List
+                </a>
+                <a href="{{ route('hospitals.index') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-hospital text-lg"></i> Hospitals
+                </a>
+                <a href="{{ route('account.settings') }}"
+                   class="nav-item nav-active px-6 py-3 font-semibold rounded-full transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-cog text-lg"></i> Account Settings
+                </a>
+                <a href="{{ route('healthcare.inbox') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-inbox text-lg"></i> Inbox
+                    @if(($inboxCount ?? 0) > 0)
+                        <span class="ml-2 bg-white text-[#b91c1c] text-xs font-bold px-2 py-0.5 rounded-full shadow-md">{{ $inboxCount }}</span>
+                    @endif
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-10 relative z-10">
+
+        <div class="text-center mb-10 slide-up">
+            <h2 class="text-4xl font-bold text-[#b91c1c] mb-2"><i class="fas fa-user-cog mr-2"></i>Account Settings</h2>
+            <p class="text-gray-600">Manage your profile and security preferences.</p>
+        </div>
+
+        <div class="settings-card rounded-2xl shadow-lg p-8 mb-8 slide-up">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="w-28 h-28 bg-[#fee2e2] rounded-full flex items-center justify-center border-4 border-[#b91c1c] shadow-lg pulse-glow">
+                    <i class="fas fa-user-md text-[#b91c1c] text-4xl"></i>
+                </div>
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-1">{{ $freshUser->name }}</h3>
+                    <p class="text-gray-500 flex items-center justify-center md:justify-start gap-2 mb-2">
+                        <i class="fas fa-envelope text-[#b91c1c]"></i> {{ $freshUser->email }}
                     </p>
-                    <span class="role-badge inline-flex items-center px-3 py-1 text-white rounded-full text-sm font-medium">
-                        <i class="fas fa-shield-alt mr-1"></i> {{ ucfirst($user->role) }}
+                    <span class="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] text-white rounded-full text-sm font-semibold">
+                        <i class="fas fa-shield-alt"></i> {{ ucfirst($freshUser->role) }}
                     </span>
-                    
-                    <p class="text-sm text-gray-500 mt-4 flex items-center justify-center md:justify-start gap-2">
-                        <i class="fas fa-info-circle"></i> Member since {{ $user->created_at->format('F Y') }}
+                    <p class="text-xs text-gray-400 mt-3">
+                        <i class="fas fa-info-circle mr-1"></i> Member since {{ $freshUser->created_at->format('F Y') }}
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Settings Tabs -->
-        <div class="flex border-b border-gray-200 mb-8 slide-up" style="animation-delay: 0.2s;">
-            <button id="profile-tab" class="tab-button active px-6 py-3 text-lg font-medium text-[#b91c1c] flex items-center gap-2">
+        <div class="flex border-b border-red-100 mb-8 slide-up">
+            <button id="tabProfile" onclick="switchTab('profile')"
+                class="tab-btn active px-6 py-3 text-base font-semibold flex items-center gap-2">
                 <i class="fas fa-user-edit"></i> Profile Information
             </button>
-            <button id="password-tab" class="tab-button px-6 py-3 text-lg font-medium text-gray-500 flex items-center gap-2">
+            <button id="tabPassword" onclick="switchTab('password')"
+                class="tab-btn px-6 py-3 text-base font-semibold flex items-center gap-2">
                 <i class="fas fa-lock"></i> Change Password
             </button>
         </div>
 
-        <!-- Profile Information Section -->
-        <div id="profile-section" class="settings-card rounded-2xl p-8 mb-8 slide-up premium-glow" style="animation-delay: 0.3s;">
-            <h2 class="text-xl font-semibold mb-6 flex items-center gap-2 text-gray-800">
-                <i class="fas fa-user-edit text-[#b91c1c]"></i> Edit Profile Information
-            </h2>
+        <div id="sectionProfile" class="settings-card-plain rounded-2xl shadow-lg p-8 mb-8 slide-up">
+            <h3 class="text-lg font-bold text-[#b91c1c] mb-6 flex items-center gap-2">
+                <i class="fas fa-user-edit"></i> Edit Profile Information
+            </h3>
 
             @if(session('success'))
-                <div class="bg-green-100 text-green-800 p-4 rounded-lg mb-6 flex items-center glass-effect">
-                    <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                <div class="bg-green-100 border border-green-300 text-green-800 rounded-xl p-4 mb-6 flex items-center gap-2">
+                    <i class="fas fa-check-circle text-green-500 text-lg"></i> {{ session('success') }}
                 </div>
             @endif
 
-            <form action="{{ route('account.update') }}" method="POST" enctype="multipart/form-data" id="profile-form">
+            @if($errors->any())
+                <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6">
+                    <ul class="list-disc list-inside text-sm space-y-1">
+                        @foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('account.update') }}" method="POST">
                 @csrf
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
-                        <label class="block font-medium mb-2 flex items-center gap-2 text-gray-700">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
                             <i class="fas fa-signature text-[#b91c1c]"></i> Full Name
                         </label>
-                        <input type="text" name="name" value="{{ old('name', $user->name) }}"
-                            class="w-full input-field rounded-lg p-3 focus:outline-none" required>
+                        <input type="text" name="name" value="{{ old('name', $freshUser->name) }}"
+                            class="w-full input-field rounded-xl px-4 py-3 text-sm" required>
                     </div>
-
                     <div>
-                        <label class="block font-medium mb-2 flex items-center gap-2 text-gray-700">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
                             <i class="fas fa-envelope text-[#b91c1c]"></i> Email Address
                         </label>
-                        <input type="email" name="email" value="{{ old('email', $user->email) }}"
-                            class="w-full input-field rounded-lg p-3 focus:outline-none" required>
+                        <input type="email" name="email" value="{{ old('email', $freshUser->email) }}"
+                            class="w-full input-field rounded-xl px-4 py-3 text-sm" required>
                     </div>
                 </div>
 
-                <div class="mt-6">
-                    <label class="block font-medium mb-2 flex items-center gap-2 text-gray-700">
-                        <i class="fas fa-image text-[#b91c1c]"></i> Profile Picture
-                    </label>
-                    <div class="file-upload bg-gray-50 rounded-lg p-4 text-center border-2 border-dashed border-gray-300 hover:border-[#b91c1c] transition-colors">
-                        <i class="fas fa-cloud-upload-alt text-3xl text-[#b91c1c] mb-2"></i>
-                        <p class="text-gray-600">Click to upload or drag and drop</p>
-                        <p class="text-sm text-gray-500">SVG, PNG, JPG or GIF (max. 5MB)</p>
-                        <input type="file" name="profile_picture" class="file-input" id="profile-picture-upload">
-                    </div>
-                </div>
-
-                <div class="mt-8">
-                    <button type="submit" class="btn-primary text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover-scale">
-                        <i class="fas fa-save"></i> Save Changes
-                    </button>
-                </div>
+                <button type="submit" class="btn-save text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-md">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
             </form>
         </div>
 
-        <!-- Change Password Section -->
-        <div id="password-section" class="settings-card rounded-2xl p-8 mb-8 hidden slide-up premium-glow" style="animation-delay: 0.4s;">
-            <h2 class="text-xl font-semibold mb-6 flex items-center gap-2 text-gray-800">
-                <i class="fas fa-lock text-[#b91c1c]"></i> Change Password
-            </h2>
+        <div id="sectionPassword" class="settings-card-plain rounded-2xl shadow-lg p-8 mb-8 hidden slide-up">
+            <h3 class="text-lg font-bold text-[#b91c1c] mb-6 flex items-center gap-2">
+                <i class="fas fa-lock"></i> Change Password
+            </h3>
 
-            <form action="{{ route('account.password') }}" method="POST" id="password-form">
+            @if(session('password_success'))
+                <div class="bg-green-100 border border-green-300 text-green-800 rounded-xl p-4 mb-6 flex items-center gap-2">
+                    <i class="fas fa-check-circle text-green-500 text-lg"></i> {{ session('password_success') }}
+                </div>
+            @endif
+
+            <form action="{{ route('account.password') }}" method="POST">
                 @csrf
-                <div class="space-y-6">
+                <div class="space-y-5">
+                    @foreach([
+                        ['current_password', 'Current Password', 'fas fa-key'],
+                        ['new_password', 'New Password', 'fas fa-lock'],
+                        ['new_password_confirmation', 'Confirm New Password', 'fas fa-lock'],
+                    ] as [$fieldName, $label, $icon])
                     <div>
-                        <label class="block font-medium mb-2 flex items-center gap-2 text-gray-700">
-                            <i class="fas fa-key text-[#b91c1c]"></i> Current Password
+                        <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                            <i class="{{ $icon }} text-[#b91c1c]"></i> {{ $label }}
                         </label>
                         <div class="relative">
-                            <input type="password" name="current_password" class="w-full input-field rounded-lg p-3 focus:outline-none pr-10" required>
-                            <i class="fas fa-eye-slash absolute right-3 top-3.5 text-gray-400 cursor-pointer toggle-password"></i>
+                            <input type="password" name="{{ $fieldName }}"
+                                class="w-full input-field rounded-xl px-4 py-3 pr-12 text-sm" required>
+                            <button type="button"
+                                class="toggle-pw absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#b91c1c] transition">
+                                <i class="fas fa-eye-slash"></i>
+                            </button>
                         </div>
                     </div>
-
-                    <div>
-                        <label class="block font-medium mb-2 flex items-center gap-2 text-gray-700">
-                            <i class="fas fa-lock text-[#b91c1c]"></i> New Password
-                        </label>
-                        <div class="relative">
-                            <input type="password" name="new_password" class="w-full input-field rounded-lg p-3 focus:outline-none pr-10" required>
-                            <i class="fas fa-eye-slash absolute right-3 top-3.5 text-gray-400 cursor-pointer toggle-password"></i>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block font-medium mb-2 flex items-center gap-2 text-gray-700">
-                            <i class="fas fa-lock text-[#b91c1c]"></i> Confirm New Password
-                        </label>
-                        <div class="relative">
-                            <input type="password" name="new_password_confirmation" class="w-full input-field rounded-lg p-3 focus:outline-none pr-10" required>
-                            <i class="fas fa-eye-slash absolute right-3 top-3.5 text-gray-400 cursor-pointer toggle-password"></i>
-                        </div>
-                    </div>
-
-                    <div class="mt-8">
-                        <button type="submit" class="btn-primary text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover-scale">
+                    @endforeach
+                    <div class="pt-2">
+                        <button type="submit" class="btn-save text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-md">
                             <i class="fas fa-sync-alt"></i> Update Password
                         </button>
                     </div>
@@ -419,91 +335,83 @@
             </form>
         </div>
     </div>
+</div>
 
-    <!-- Footer -->
-    <footer class="text-center py-6 text-gray-600 text-sm mt-10">
-        <p>© 2024 PulsePoint. All rights reserved. <span class="text-[#b91c1c]">Premium Healthcare Solution</span></p>
-    </footer>
+<footer class="glass-strong border-t border-gray-200/50 mt-10 relative z-10">
+    <div class="container mx-auto px-6 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#b91c1c] rounded-full flex items-center justify-center">
+                    <img src="{{ asset('gallery/character.png') }}" alt="B.A.S.I.C" class="h-6 w-6 object-contain">
+                </div>
+                <div>
+                    <p class="font-semibold text-gray-900">B.A.S.I.C</p>
+                    <p class="text-xs text-gray-600">Blood Management System</p>
+                </div>
+            </div>
+            <div class="text-sm text-gray-600">
+                This website is for <span class="text-[#b91c1c] font-semibold">thesis purposes only.</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a class="text-gray-600 hover:text-[#b91c1c] transition-colors"><i class="fas fa-shield-alt mr-1"></i>Privacy</a>
+                <a class="text-gray-600 hover:text-[#b91c1c] transition-colors"><i class="fas fa-file-contract mr-1"></i>Terms</a>
+                <a class="text-gray-600 hover:text-[#b91c1c] transition-colors"><i class="fas fa-headset mr-1"></i>Support</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Tab functionality
-    const profileTab = document.getElementById('profile-tab');
-    const passwordTab = document.getElementById('password-tab');
-    const profileSection = document.getElementById('profile-section');
-    const passwordSection = document.getElementById('password-section');
-    
-    profileTab.addEventListener('click', function() {
-        profileTab.classList.add('active', 'text-[#b91c1c]');
-        profileTab.classList.remove('text-gray-500');
-        passwordTab.classList.remove('active', 'text-[#b91c1c]');
-        passwordTab.classList.add('text-gray-500');
-        profileSection.classList.remove('hidden');
-        passwordSection.classList.add('hidden');
+function switchTab(tab) {
+    const isProfile = tab === 'profile';
+    document.getElementById('sectionProfile').classList.toggle('hidden', !isProfile);
+    document.getElementById('sectionPassword').classList.toggle('hidden', isProfile);
+    document.getElementById('tabProfile').classList.toggle('active', isProfile);
+    document.getElementById('tabPassword').classList.toggle('active', !isProfile);
+}
+
+document.querySelectorAll('.toggle-pw').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const input = this.previousElementSibling;
+        const icon  = this.querySelector('i');
+        input.type = input.type === 'password' ? 'text' : 'password';
+        icon.classList.toggle('fa-eye-slash', input.type === 'password');
+        icon.classList.toggle('fa-eye', input.type === 'text');
     });
-    
-    passwordTab.addEventListener('click', function() {
-        passwordTab.classList.add('active', 'text-[#b91c1c]');
-        passwordTab.classList.remove('text-gray-500');
-        profileTab.classList.remove('active', 'text-[#b91c1c]');
-        profileTab.classList.add('text-gray-500');
-        passwordSection.classList.remove('hidden');
-        profileSection.classList.add('hidden');
-    });
-    
-    // Toggle password visibility
-    const togglePasswordButtons = document.querySelectorAll('.toggle-password');
-    togglePasswordButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const input = this.previousElementSibling;
-            if (input.type === 'password') {
-                input.type = 'text';
-                this.classList.remove('fa-eye-slash');
-                this.classList.add('fa-eye');
-            } else {
-                input.type = 'password';
-                this.classList.remove('fa-eye');
-                this.classList.add('fa-eye-slash');
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, i * 100);
+                obs.unobserve(entry.target);
             }
         });
     });
-    
-    // File upload preview
-    const profileUpload = document.getElementById('profile-picture-upload');
-    if (profileUpload) {
-        profileUpload.addEventListener('change', function(e) {
-            if (e.target.files && e.target.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.querySelector('.profile-picture').src = event.target.result;
-                }
-                reader.readAsDataURL(e.target.files[0]);
-            }
+    document.querySelectorAll('.slide-up').forEach(el => obs.observe(el));
+
+    const btn = document.getElementById('healthNotifBtn');
+    const box = document.getElementById('healthNotifBox');
+    if (btn && box) {
+        btn.addEventListener('click', e => { e.stopPropagation(); box.classList.toggle('hidden'); });
+        document.addEventListener('click', e => {
+            if (!box.contains(e.target) && !btn.contains(e.target)) box.classList.add('hidden');
         });
     }
-    
-    // Slide-up animations
-    const slideUpElements = document.querySelectorAll('.slide-up');
-    slideUpElements.forEach((element, index) => {
-        setTimeout(() => {
-            element.style.opacity = '1';
-            element.style.transform = 'translateY(0)';
-        }, index * 100 + 100);
-    });
-    
-    // Add hover effects
-    const hoverElements = document.querySelectorAll('.hover-scale');
-    hoverElements.forEach(element => {
-        element.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-5px) scale(1.02)';
-        });
-        
-        element.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
+
+    @if(session('password_success') || $errors->has('current_password') || $errors->has('new_password'))
+        switchTab('password');
+    @endif
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') document.getElementById('healthNotifBox')?.classList.add('hidden');
     });
 });
 </script>
-        
-</body>
-</html>
+@endsection

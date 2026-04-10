@@ -4,7 +4,6 @@
 
 @push('styles')
 <style>
-    /* Hide the default header from app.blade.php */
     nav.bg-red-600 {
         display: none !important;
     }
@@ -17,8 +16,15 @@
     
     body {
         font-family: 'Poppins', sans-serif;
-        background: linear-gradient(135deg, #fecaca 0%, #fee2e2 50%, #fef2f2 100%);
+        background: linear-gradient(to bottom, #fecaca, #fee2e2, #fef2f2);
         min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23b91c1c" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+    }
+
+    .custom-cursor {
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23b91c1c" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
     }
     
     .pulse-glow {
@@ -30,9 +36,64 @@
         50% { box-shadow: 0 0 20px rgba(185, 28, 28, 0.6), 0 0 30px rgba(185, 28, 28, 0.4); }
         100% { box-shadow: 0 0 5px rgba(185, 28, 28, 0.3); }
     }
+
+    .slide-up {
+        animation: slideUp 0.6s ease-out forwards;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    
+    @keyframes slideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hover-scale {
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    
+    .hover-scale:hover {
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    .nav-item {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .nav-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+    
+    .nav-item:hover::before {
+        left: 100%;
+    }
+
+    .glass {
+        background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+        backdrop-filter: saturate(160%) blur(12px);
+        -webkit-backdrop-filter: saturate(160%) blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .glass-strong {
+        background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+        backdrop-filter: saturate(180%) blur(16px);
+        -webkit-backdrop-filter: saturate(180%) blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+    }
     
     .card-hover {
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        background: linear-gradient(135deg, #ffffff 0%, #fee2e2 100%);
         transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
         position: relative;
         overflow: hidden;
@@ -58,20 +119,12 @@
         box-shadow: 0 20px 40px rgba(185, 28, 28, 0.2);
     }
     
-    .back-btn {
-        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-    }
-    
-    .back-btn:hover {
-        transform: translateX(-5px) scale(1.05);
-    }
-    
     .slideshow-container {
         position: relative;
         max-width: 100%;
         margin: auto;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-        border-radius: 1rem;
+        background: linear-gradient(135deg, #ffffff 0%, #fee2e2 100%);
+        border-radius: 1.5rem;
         overflow: hidden;
         box-shadow: 0 10px 30px rgba(185, 28, 28, 0.15);
     }
@@ -98,7 +151,7 @@
         width: 100%;
         height: 200px;
         object-fit: cover;
-        border-radius: 0.5rem;
+        border-radius: 1rem;
         margin-bottom: 1rem;
     }
     
@@ -106,19 +159,24 @@
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        background: rgba(185, 28, 28, 0.8);
+        background: rgba(185, 28, 28, 0.9);
         color: white;
         border: none;
-        padding: 0.75rem;
+        padding: 0.75rem 1rem;
         border-radius: 50%;
         cursor: pointer;
         transition: all 0.3s ease;
         z-index: 10;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     
     .slide-nav:hover {
-        background: rgba(185, 28, 28, 1);
-        transform: translateY(-50%) scale(1.1);
+        background: #b91c1c;
+        transform: translateY(-50%) scale(1.15);
     }
     
     .slide-prev {
@@ -131,15 +189,15 @@
     
     .slide-indicators {
         text-align: center;
-        padding: 1rem;
-        background: rgba(255, 255, 255, 0.9);
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.95);
     }
     
     .indicator {
         display: inline-block;
-        width: 12px;
-        height: 12px;
-        margin: 0 4px;
+        width: 14px;
+        height: 14px;
+        margin: 0 6px;
         background: #d1d5db;
         border-radius: 50%;
         cursor: pointer;
@@ -148,62 +206,65 @@
     
     .indicator.active {
         background: #b91c1c;
-        transform: scale(1.2);
+        transform: scale(1.3);
+        box-shadow: 0 0 10px rgba(185, 28, 28, 0.5);
     }
     
     .bg-gradient-radial {
         background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
     }
-    
-    .notification {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 1000;
-        transform: translateX(400px);
-        transition: transform 0.3s ease-out;
+
+    .logout-btn {
+        position: relative;
+        overflow: hidden;
     }
     
-    .notification.show {
-        transform: translateX(0);
-    }
-    
-    .ripple {
+    .logout-btn::before {
+        content: '';
         position: absolute;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.3);
-        transform: scale(0);
-        animation: ripple-animation 0.6s linear;
-        pointer-events: none;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
     }
     
-    @keyframes ripple-animation {
-        to {
-            transform: scale(4);
-            opacity: 0;
-        }
+    .logout-btn:hover::before {
+        left: 100%;
     }
     
-    .stats-counter {
-        font-size: 2.5rem;
-        font-weight: bold;
-        color: #b91c1c;
-        transition: all 0.3s ease;
+    .hero-section {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 50%, #fee2e2 100%);
+        border-radius: 2rem;
+        position: relative;
+        overflow: hidden;
     }
-    
-    .donation-badge {
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        animation: badgePulse 2s infinite;
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(185, 28, 28, 0.1) 0%, transparent 70%);
+        animation: floatHero 6s ease-in-out infinite;
     }
-    
-    @keyframes badgePulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.05); }
+
+    @keyframes floatHero {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        33% { transform: translate(30px, -30px) rotate(120deg); }
+        66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+
+    .notif-box {
+        width: 360px;
+        max-width: 90vw;
     }
 </style>
 
-<div class="min-h-screen">
-    <!-- Background Elements -->
+<div class="min-h-screen custom-cursor m-0 p-0">
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
         <div class="absolute top-20 left-10 w-20 h-20 bg-white opacity-10 rounded-full pulse-glow"></div>
         <div class="absolute bottom-40 right-20 w-16 h-16 bg-white opacity-10 rounded-full pulse-glow" style="animation-delay: 0.5s;"></div>
@@ -211,243 +272,218 @@
         <div class="absolute bg-gradient-radial w-full h-full"></div>
     </div>
 
-    <!-- Enhanced Header -->
-    <header class="w-full bg-white shadow-lg sticky top-0 z-50">
-        <div class="w-full px-6 py-4">
-            <div class="flex items-center justify-between">
-                <!-- Logo and Navigation -->
-                <div class="flex items-center gap-4">
-                    <!-- Back Button -->
-                    <button onclick="goBack()" class="back-btn flex items-center gap-2 px-4 py-2 text-[#b91c1c] hover:bg-[#fee2e2] rounded-full transition-all">
-                        <i class="fas fa-arrow-left text-lg"></i>
-                        <span class="hidden sm:inline">Back</span>
+    <header class="bg-white shadow-md sticky top-0 z-50 w-screen -ml-0">
+        <div class="w-full px-6 py-4 flex justify-between items-center max-w-none">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-[#b91c1c] flex items-center justify-center rounded-full pulse-glow">
+                    <img src="{{ asset('gallery/character.png') }}" alt="B.A.S.I.C Logo" class="h-8 w-8 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-[#b91c1c]">B.A.S.I.C</h1>
+                    <p class="text-sm text-gray-600">Donor Dashboard</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 relative">
+                <div class="hidden md:block text-right">
+                    <p class="text-sm text-gray-600">
+                        @if(Auth::check() && Auth::user()->created_at && Auth::user()->created_at->isToday())
+                            Welcome to B.A.S.I.C,
+                        @else
+                            Welcome back,
+                        @endif
+                    </p>
+                    <p class="font-semibold text-gray-800">{{ Auth::user()->name ?? 'Donor' }}</p>
+                </div>
+                
+              <div class="w-10 h-10 bg-[#fee2e2] rounded-full flex items-center justify-center border-2 border-[#b91c1c] shadow-md pulse-glow">
+    <i class="fas fa-user-md text-[#b91c1c] text-lg"></i>
+</div>
+
+                <!-- Notification Bell -->
+                <div class="relative">
+                    <button id="donorNotifBtn" type="button"
+                        class="relative w-11 h-11 rounded-full bg-white border-2 border-[#b91c1c] text-[#b91c1c] flex items-center justify-center shadow-md hover:bg-red-50 transition">
+                        <i class="fas fa-bell text-lg"></i>
+
+                        @if(($criticalCount ?? 0) > 0)
+                            <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">
+                                {{ $criticalCount }}
+                            </span>
+                        @endif
                     </button>
-                    
-                    <!-- Logo -->
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 bg-[#b91c1c] flex items-center justify-center rounded-full pulse-glow">
-                            <i class="fas fa-tint text-white text-xl"></i>
+
+                    <div id="donorNotifBox"
+                        class="notif-box hidden absolute right-0 top-full mt-3 bg-white rounded-2xl shadow-2xl border border-red-100 z-50 overflow-hidden">
+                        
+                        <div class="px-4 py-4 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] text-white">
+                            <h3 class="font-bold text-lg">Blood Alerts</h3>
+                            <p class="text-sm text-red-600">
+                                @if(!empty($donorBloodType))
+                                    Compatible for your blood type: <strong>{{ $donorBloodType }}</strong>
+                                @else
+                                    Compatible blood alerts
+                                @endif
+                            </p>
                         </div>
-                        <div>
-                            <h1 class="text-2xl font-bold text-[#b91c1c]">PulsePoint</h1>
-                            <p class="text-sm text-gray-600">Donor Dashboard</p>
+
+                        <div class="max-h-[400px] overflow-y-auto">
+                            @if(($criticalCount ?? 0) > 0)
+                                @foreach($criticalInventories as $alert)
+                                    <div class="p-4 border-b hover:bg-red-50 transition">
+                                        <p class="text-red-600 font-semibold">
+                                            🚨 {{ $alert->blood_type }} blood critically low
+                                        </p>
+                                        <p class="text-sm text-gray-700 mt-1">
+                                            {{ $alert->hospital_name }}
+                                        </p>
+                                        <p class="text-xs text-gray-500 mt-1">
+                                            Available units: {{ $alert->units_available }}
+                                        </p>
+                                    </div>
+                                @endforeach
+
+                                <div class="p-4 bg-gray-50">
+                                    <a href="{{ route('hospitals.centers') }}"
+                                       class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] text-white rounded-xl font-semibold hover:shadow-xl transition-all duration-300">
+                                        <i class="fas fa-location-dot"></i>
+                                        Find Donation Center
+                                    </a>
+                                </div>
+                            @else
+                                <div class="p-4 text-sm text-gray-500">
+                                    No compatible critical blood alerts right now.
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
 
-                <!-- User Info and Actions -->
-                <div class="flex items-center gap-4">
-                    <!-- Welcome Message -->
-                    <div class="hidden md:block text-right">
-                        <p class="text-sm text-gray-600">Welcome back,</p>
-                        <p class="font-semibold text-gray-800">{{ Auth::user()->name }}</p>
-                    </div>
-                    
-                    <!-- User Avatar -->
-                    <div class="w-10 h-10 bg-[#fee2e2] rounded-full flex items-center justify-center">
-                        <i class="fas fa-user text-[#b91c1c]"></i>
-                    </div>
-
-                    <!-- Logout Button -->
-                    <form action="{{ route('logout') }}" method="POST" class="inline">
-                        @csrf
-                        <button type="submit" 
-                                class="flex items-center gap-2 px-4 py-2 bg-[#b91c1c] text-white rounded-full hover:bg-[#991b1b] transition-all duration-300 hover:shadow-lg"
-                                onclick="return confirm('Are you sure you want to logout?')">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <span class="hidden sm:inline">Logout</span>
-                        </button>
-                    </form>
-                </div>
+                <form action="{{ route('logout') }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit" 
+                            class="logout-btn flex items-center gap-2 px-4 py-2 bg-[#b91c1c] text-white rounded-full hover:bg-[#991b1b] transition-all duration-300 hover:shadow-lg"
+                            onclick="return confirm('Are you sure you want to logout?')">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </form>
             </div>
         </div>
     </header>
 
-    <div class="container mx-auto px-6 py-8 relative z-10">
-        <!-- Page Title with Hero Section -->
-        <div class="text-center mb-12">
-            <h2 class="text-4xl font-bold text-[#b91c1c] mb-4">
-                <i class="fas fa-heart mr-3"></i>
-                Thank You for Being a Hero!
-            </h2>
-            <p class="text-xl text-gray-700 max-w-3xl mx-auto">
-                Your blood donations make a real difference. Every drop counts towards saving lives in our community.
-            </p>
-            
-            <!-- Donation Impact Stats -->
-            <div class="flex justify-center gap-6 mt-8 flex-wrap">
-                <div class="card-hover rounded-xl p-6 shadow-lg">
-                    <div class="stats-counter" id="livesCounter">15</div>
-                    <div class="text-sm text-gray-600">Lives Potentially Saved</div>
-                </div>
-                <div class="card-hover rounded-xl p-6 shadow-lg">
-                    <div class="stats-counter text-green-600" id="donationsCounter">5</div>
-                    <div class="text-sm text-gray-600">Total Donations</div>
-                </div>
-                <div class="card-hover rounded-xl p-6 shadow-lg">
-                    <div class="stats-counter text-blue-600" id="daysCounter">90</div>
-                    <div class="text-sm text-gray-600">Days Since Last</div>
-                </div>
+    <nav class="bg-[#b91c1c] shadow-2xl relative z-10 w-screen -ml-0">
+        <div class="w-full px-6 max-w-none">
+            <div class="flex justify-center space-x-8 py-6">
+                <a href="{{ route('donor.dashboard') }}"
+                   class="nav-item px-6 py-3 bg-white text-[#b91c1c] font-semibold rounded-full transition-all duration-300 flex items-center gap-2 shadow-lg">
+                    <i class="fas fa-tachometer-alt text-lg"></i>
+                    Dashboard
+                </a>
+                <a href="{{ route('donor.rewards') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-gift text-lg"></i>
+                    Rewards
+                </a>
+                <a href="{{ route('donor.history') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-history text-lg"></i>
+                    History
+                </a>
+
+                <a href="{{ route('donor.schedule') }}"
+                class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-calendar-plus text-lg"></i>
+                    Donation Schedule
+                </a>
+
+                <a href="{{ route('donor.profile') }}"
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2">
+                    <i class="fas fa-user-circle text-lg"></i>
+                    Profile
+                </a>
+                <a href="{{ route('donor.inbox') }}" 
+                   class="nav-item px-6 py-3 text-white font-semibold rounded-full hover:bg-white hover:text-[#b91c1c] transition-all duration-300 flex items-center gap-2 relative">
+                    <i class="fas fa-inbox text-lg"></i>
+                    Inbox
+                    <span class="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">!</span>
+                </a>
             </div>
         </div>
+    </nav>
 
-        <!-- Main Content Grid (Centered two cards) -->
-        <div class="flex justify-center mb-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl w-full">
-                <!-- Profile Card -->
-                <div class="card-hover rounded-2xl shadow-lg p-6 relative">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-16 h-16 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] rounded-full flex items-center justify-center">
-                            <i class="fas fa-user text-white text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-800">Your Profile</h3>
-                            <p class="text-gray-600">Donor Information</p>
-                        </div>
-                    </div>
-                    
-                    <div class="space-y-3">
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-id-card text-[#b91c1c]"></i>
-                            <div>
-                                <span class="text-sm text-gray-600">Name</span>
-                                <p class="font-semibold">{{ Auth::user()->name }}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-envelope text-[#b91c1c]"></i>
-                            <div>
-                                <span class="text-sm text-gray-600">Email</span>
-                                <p class="font-semibold">{{ Auth::user()->email }}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-user-tag text-[#b91c1c]"></i>
-                            <div>
-                                <span class="text-sm text-gray-600">Role</span>
-                                <span class="donation-badge px-3 py-1 text-white text-sm rounded-full">
-                                    {{ ucfirst(Auth::user()->role) }}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <button id="editProfileBtn" 
-                            class="w-full mt-6 px-4 py-3 bg-[#b91c1c] text-white rounded-xl hover:bg-[#991b1b] transition-all flex items-center justify-center gap-2 font-semibold">
-                        <i class="fas fa-edit"></i>
-                        Edit Profile
-                    </button>
-                </div>
+    <div class="max-w-7xl mx-auto px-6 py-8 relative z-10">
 
-                <!-- Donation History Card -->
-                <div class="card-hover rounded-2xl shadow-lg p-6">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center">
-                            <i class="fas fa-history text-white text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-800">Donation History</h3>
-                            <p class="text-gray-600">Your contribution record</p>
-                        </div>
-                    </div>
-                    
-                    <div class="space-y-4">
-                        <div class="bg-green-50 p-4 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-calendar-check text-green-600"></i>
-                                    <div>
-                                        <p class="font-semibold text-green-800">Last Donation</p>
-                                        <p class="text-sm text-green-600">December 1, 2024</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-2xl font-bold text-green-600">450ml</p>
-                                    <p class="text-sm text-green-500">Type O+</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-blue-50 p-4 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-trophy text-blue-600"></i>
-                                    <div>
-                                        <p class="font-semibold text-blue-800">Achievement</p>
-                                        <p class="text-sm text-blue-600">5 Donations Milestone</p>
-                                    </div>
-                                </div>
-                                <div class="text-3xl">🏆</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <button id="viewHistoryBtn" 
-                            class="w-full mt-4 px-4 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all flex items-center justify-center gap-2 font-semibold">
-                        <i class="fas fa-list"></i>
-                        View Full History
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Health Tips & Awareness Slideshow -->
-        <div class="mb-12">
-            <h3 class="text-2xl font-bold text-[#b91c1c] mb-6 text-center flex items-center justify-center gap-2">
+        <div class="mb-12 slide-up" style="animation-delay: 0.1s;">
+            <h3 class="text-3xl font-bold text-[#b91c1c] mb-6 text-center flex items-center justify-center gap-3">
                 <i class="fas fa-lightbulb"></i>
                 Health Tips & Awareness
             </h3>
             
             <div class="slideshow-container">
                 <div class="slide active">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div>
-                            <img src="https://via.placeholder.com/400x200/fee2e2/b91c1c?text=Stay+Hydrated" alt="Stay Hydrated" class="rounded-lg">
+                            <img src="{{ asset('gallery/poster1.png') }}" alt="Stay Hydrated" class="rounded-2xl shadow-lg">
                         </div>
                         <div class="text-left">
-                            <h4 class="text-xl font-bold text-[#b91c1c] mb-3">Stay Hydrated Before Donating</h4>
-                            <p class="text-gray-700 mb-4">Drink plenty of water 24-48 hours before your donation. This helps maintain good blood flow and makes the donation process easier.</p>
-                            <div class="flex items-center gap-2 text-sm text-blue-600">
-                                <i class="fas fa-info-circle"></i>
-                                <span>Recommended: 16-20 glasses of water</span>
+                            <h4 class="text-2xl font-bold text-[#b91c1c] mb-4 flex items-center gap-2">
+                                <i class="fas fa-glass-water"></i>
+                                Stay Hydrated Before Donating
+                            </h4>
+                            <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                                Drink plenty of water 24-48 hours before your donation. This helps maintain good blood flow and makes the donation process easier.
+                            </p>
+                            <div class="flex items-center gap-3 text-sm bg-blue-50 text-blue-700 px-4 py-3 rounded-xl">
+                                <i class="fas fa-info-circle text-xl"></i>
+                                <span class="font-semibold">Recommended: 16-20 glasses of water</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="slide">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div>
-                            <img src="https://via.placeholder.com/400x200/fee2e2/b91c1c?text=Eat+Iron+Rich+Foods" alt="Iron Rich Foods" class="rounded-lg">
+                            <img src="{{ asset('gallery/poster2.png') }}" alt="Iron Rich Foods" class="rounded-2xl shadow-lg">
                         </div>
                         <div class="text-left">
-                            <h4 class="text-xl font-bold text-[#b91c1c] mb-3">Eat Iron-Rich Foods</h4>
-                            <p class="text-gray-700 mb-4">Include spinach, red meat, beans, and fortified cereals in your diet. Iron helps your body produce healthy red blood cells.</p>
-                            <div class="flex items-center gap-2 text-sm text-green-600">
-                                <i class="fas fa-leaf"></i>
-                                <span>Best sources: Spinach, lean beef, lentils</span>
+                            <h4 class="text-2xl font-bold text-[#b91c1c] mb-4 flex items-center gap-2">
+                                <i class="fas fa-apple-alt"></i>
+                                Eat Iron-Rich Foods
+                            </h4>
+                            <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                                Include spinach, red meat, beans, and fortified cereals in your diet. Iron helps your body produce healthy red blood cells.
+                            </p>
+                            <div class="flex items-center gap-3 text-sm bg-green-50 text-green-700 px-4 py-3 rounded-xl">
+                                <i class="fas fa-leaf text-xl"></i>
+                                <span class="font-semibold">Best sources: Spinach, lean beef, lentils</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="slide">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div>
-                            <img src="https://via.placeholder.com/400x200/fee2e2/b91c1c?text=Regular+Check-ups" alt="Regular Check-ups" class="rounded-lg">
+                            <img src="{{ asset('gallery/poster3.png') }}" alt="Regular Check-ups" class="rounded-2xl shadow-lg">
                         </div>
                         <div class="text-left">
-                            <h4 class="text-xl font-bold text-[#b91c1c] mb-3">Get Regular Health Check-ups</h4>
-                            <p class="text-gray-700 mb-4">Regular health screenings ensure you're healthy enough to donate and help maintain your overall wellbeing.</p>
-                            <div class="flex items-center gap-2 text-sm text-purple-600">
+                            <h4 class="text-2xl font-bold text-[#b91c1c] mb-4 flex items-center gap-2">
                                 <i class="fas fa-user-md"></i>
-                                <span>Schedule: Every 6 months</span>
+                                Get Regular Health Check-ups
+                            </h4>
+                            <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                                Regular health screenings ensure you're healthy enough to donate and help maintain your overall wellbeing.
+                            </p>
+                            <div class="flex items-center gap-3 text-sm bg-purple-50 text-purple-700 px-4 py-3 rounded-xl">
+                                <i class="fas fa-stethoscope text-xl"></i>
+                                <span class="font-semibold">Schedule: Every 6 months</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Navigation Buttons -->
                 <button class="slide-nav slide-prev" onclick="changeSlide(-1)">
                     <i class="fas fa-chevron-left"></i>
                 </button>
@@ -455,7 +491,6 @@
                     <i class="fas fa-chevron-right"></i>
                 </button>
 
-                <!-- Slide Indicators -->
                 <div class="slide-indicators">
                     <span class="indicator active" onclick="currentSlide(1)"></span>
                     <span class="indicator" onclick="currentSlide(2)"></span>
@@ -464,90 +499,75 @@
             </div>
         </div>
 
-        <!-- Impact Story Section -->
-        <div class="card-hover rounded-2xl shadow-lg p-8 text-center">
-            <div class="mb-6">
-                <div class="w-20 h-20 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] rounded-full flex items-center justify-center mx-auto mb-4 pulse-glow">
-                    <i class="fas fa-heart text-white text-2xl"></i>
+        <div class="card-hover glass-strong rounded-3xl shadow-2xl p-10 text-center slide-up hover-scale" style="animation-delay: 0.2s;">
+            <div class="mb-8">
+                <div class="w-24 h-24 bg-gradient-to-r from-[#b91c1c] to-[#991b1b] rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                    <i class="fas fa-heart text-[#ff6b6b] text-4xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-[#b91c1c] mb-4">Your Impact Story</h3>
-                <p class="text-lg text-gray-700 max-w-2xl mx-auto">
-                    Thanks to donors like you, we h ave saved lives this year. 
+                <h3 class="text-3xl font-bold text-[#b91c1c] mb-6">Your Impact Story</h3>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Thanks to donors like you, we have saved countless lives this year. 
                     Every drop of blood you donate goes directly to patients in need at local hospitals.
                 </p>
             </div>
             
-            <div class="flex justify-center gap-4 flex-wrap">
-               
+            <div class="flex justify-center gap-6 flex-wrap mt-8">
+                <a href="{{ route('donor.history') }}" 
+                   class="inline-flex items-center gap-3 px-8 py-4 bg-white border-2 border-[#b91c1c] text-[#b91c1c] rounded-full font-semibold hover:bg-[#b91c1c] hover:text-white transition-all duration-300 hover-scale">
+                    <i class="fas fa-history"></i>
+                    View Your History
+                </a>
+                <a href="{{ route('donor.rewards') }}" 
+                   class="inline-flex items-center gap-3 px-8 py-4 bg-white border-2 border-[#b91c1c] text-[#b91c1c] rounded-full font-semibold hover:bg-[#b91c1c] hover:text-white transition-all duration-300 hover-scale">
+                    <i class="fas fa-gift"></i>
+                    Check Rewards
+                </a>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Notification -->
-<div id="notification" class="notification bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
-    <i class="fas fa-check-circle mr-2"></i>
-    <span id="notificationText">Action completed successfully!</span>
-</div>
+<footer class="glass-strong border-t border-gray-200/50 mt-16 relative z-10 w-screen -ml-0">
+  <div class="w-full px-6 py-8 max-w-none">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-[#b91c1c] rounded-full flex items-center justify-center">
+          <img src="{{ asset('gallery/character.png') }}" alt="B.A.S.I.C" class="h-6 w-6 object-contain">
+        </div>
+        <div>
+          <p class="font-semibold text-gray-900">B.A.S.I.C</p>
+          <p class="text-xs text-gray-600">Blood Management System</p>
+        </div>
+      </div>
+      <div class="text-sm text-gray-600">This website is for <span class="text-[#b91c1c] font-semibold"></span>thesis purposes only.</div>
+      <div class="flex items-center gap-4 text-sm">
+        <a class="text-gray-600 hover:text-[#b91c1c] transition-colors"><i class="fas fa-shield-alt mr-1"></i>Privacy</a>
+        <a class="text-gray-600 hover:text-[#b91c1c] transition-colors"><i class="fas fa-file-contract mr-1"></i>Terms</a>
+        <a class="text-gray-600 hover:text-[#b91c1c] transition-colors"><i class="fas fa-headset mr-1"></i>Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-<!-- FontAwesome for icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <script>
     let currentSlideIndex = 0;
-    const slides = document.querySelectorAll('.slide');
-    const indicators = document.querySelectorAll('.indicator');
+    let slides = [];
+    let indicators = [];
 
     document.addEventListener('DOMContentLoaded', function() {
-        setupEventListeners();
+        slides = document.querySelectorAll('.slide');
+        indicators = document.querySelectorAll('.indicator');
+
         startSlideshow();
-        animateCounters();
+        setupAnimations();
+        setupDonorNotif();
     });
 
-    function setupEventListeners() {
-        // Back button
-        window.goBack = function() {
-            if (history.length > 1) {
-                history.back();
-            } else {
-                window.location.href = '/';
-            }
-        };
-
-        // Button ripple effect
-        document.querySelectorAll('button').forEach(button => {
-            button.addEventListener('click', function(e) {
-                const rect = this.getBoundingClientRect();
-                const ripple = document.createElement('span');
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                ripple.classList.add('ripple');
-                
-                this.appendChild(ripple);
-                
-                setTimeout(() => {
-                    ripple.remove();
-                }, 600);
-            });
-        });
-
-        // Profile edit button
-        document.getElementById('editProfileBtn').addEventListener('click', function() {
-            showNotification('Profile editing feature coming soon!');
-        });
-
-        // History button
-        document.getElementById('viewHistoryBtn').addEventListener('click', function() {
-            showNotification('Donation history details will be available soon!');
-        });
-    }
-
     function changeSlide(direction) {
+        if (!slides.length || !indicators.length) return;
+
         slides[currentSlideIndex].classList.remove('active');
         indicators[currentSlideIndex].classList.remove('active');
         
@@ -564,6 +584,8 @@
     }
 
     function currentSlide(index) {
+        if (!slides.length || !indicators.length) return;
+
         slides[currentSlideIndex].classList.remove('active');
         indicators[currentSlideIndex].classList.remove('active');
         
@@ -576,59 +598,68 @@
     function startSlideshow() {
         setInterval(() => {
             changeSlide(1);
-        }, 8000); // Auto-advance every 8 seconds
+        }, 8000);
     }
 
-    function animateCounters() {
-        const counters = document.querySelectorAll('.stats-counter');
+    function setupAnimations() {
+        const slideUpElements = document.querySelectorAll('.slide-up');
         
-        counters.forEach(counter => {
-            const target = parseInt(counter.textContent);
-            let current = 0;
-            const increment = target / 50;
-            
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    counter.textContent = target;
-                    clearInterval(timer);
-                } else {
-                    counter.textContent = Math.ceil(current);
+        const slideUpObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                    slideUpObserver.unobserve(entry.target);
                 }
-            }, 30);
+            });
+        });
+        
+        slideUpElements.forEach(element => slideUpObserver.observe(element));
+
+        const navLinks = document.querySelectorAll('.nav-item');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (!this.classList.contains('bg-white')) {
+                    const loader = document.createElement('div');
+                    loader.className = 'fixed inset-0 bg-black/20 backdrop-blur-sm z-50 flex items-center justify-center';
+                    loader.innerHTML = '<div class="glass-strong rounded-2xl p-8"><i class="fas fa-spinner fa-spin text-4xl text-[#b91c1c]"></i></div>';
+                    document.body.appendChild(loader);
+                }
+            });
         });
     }
 
-    function showNotification(message) {
-        const notification = document.getElementById('notification');
-        const notificationText = document.getElementById('notificationText');
-        
-        notificationText.textContent = message;
-        notification.classList.add('show');
-        
-        setTimeout(() => {
-            notification.classList.remove('show');
-        }, 3000);
+    function setupDonorNotif() {
+        const btn = document.getElementById('donorNotifBtn');
+        const box = document.getElementById('donorNotifBox');
+
+        if (!btn || !box) return;
+
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            box.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!box.contains(e.target) && !btn.contains(e.target)) {
+                box.classList.add('hidden');
+            }
+        });
     }
 
-    // Keyboard navigation for slideshow
     document.addEventListener('keydown', function(e) {
         if (e.key === 'ArrowLeft') {
             changeSlide(-1);
         } else if (e.key === 'ArrowRight') {
             changeSlide(1);
+        } else if (e.key === 'Escape') {
+            const box = document.getElementById('donorNotifBox');
+            if (box) box.classList.add('hidden');
         }
     });
 
-    // Add hover effects to cards
-    document.querySelectorAll('.card-hover').forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-10px) scale(1.02)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = '';
-        });
-    });
+    console.log('✅ Donor Dashboard initialized successfully!');
 </script>
 @endsection

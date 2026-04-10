@@ -2,513 +2,547 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login | PulsePoint</title>
+    <title>Login | B.A.S.I.C</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-        
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { height: 100%; width: 100%; overflow: hidden; }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(to bottom, #fecaca, #fee2e2, #fef2f2);
-            min-height: 100vh;
+            display: flex;
+            height: 100vh;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23b91c1c" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
         }
-        
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-        
-        .pulse-glow {
-            animation: pulse-glow 2s infinite;
-        }   
-        
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 5px rgba(185, 28, 28, 0.3); }
-            50% { box-shadow: 0 0 20px rgba(185, 28, 28, 0.6), 0 0 30px rgba(185, 28, 28, 0.4); }
-            100% { box-shadow: 0 0 5px rgba(185, 28, 28, 0.3); }
-        }
-        
-        .slide-up {
-            animation: slideUp 0.6s ease-out forwards;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        
-        @keyframes slideUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .hover-scale {
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        }
-        
-        .hover-scale:hover {
-            transform: translateY(-5px) scale(1.02);
-        }
-        
-        .nav-item {
+
+        .left-panel {
+            width: 40%;
+            height: 100vh;
+            background: linear-gradient(160deg, #b91c1c 0%, #7f1d1d 50%, #450a0a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 36px;
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
-        
-        .nav-item::before {
+
+        .left-panel::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            border: 60px solid rgba(255,255,255,0.05);
+            top: -120px; left: -120px;
         }
-        
-        .nav-item:hover::before {
-            left: 100%;
-        }
-        
-        .login-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            border-left: 4px solid #b91c1c;
-        }
-        
-        .input-field {
-            transition: all 0.3s ease;
-            border-bottom: 2px solid #F08A8A;
-            background: rgba(255, 255, 255, 0.5);
-        }
-        
-        .input-field:focus {
-            border-bottom: 2px solid #b91c1c;
-            box-shadow: 0 5px 15px rgba(185, 28, 28, 0.1);
-        }
-        
-        .btn-login {
-            background: linear-gradient(to right, #8B0000, #b91c1c, #991b1b);
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(185, 28, 28, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn-login:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(185, 28, 28, 0.6);
-        }
-        
-        .btn-login:after {
+        .left-panel::after {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 20%;
-            height: 200%;
-            background: rgba(255,255,255,0.3);
-            transform: rotate(30deg);
-            transition: all 0.5s;
-        }
-        
-        .btn-login:hover:after {
-            left: 120%;
-        }
-        
-        .icon-container {
-            position: relative;
-            height: 140px;
-            margin-bottom: 10px;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            border: 50px solid rgba(255,255,255,0.05);
+            bottom: -80px; right: -80px;
         }
 
-         .email-icon {
-            width: 100px;
-            height: 100px;
-        }
-
-        .password-icon {
-            width: 180px;  /* Adjust to your preference */
-            height: 150px; /* Adjust to your preference */
-        }
-        
-        .input-icon {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-            transition: all 0.5s ease;
-            filter: drop-shadow(0 5px 10px rgba(185, 28, 28, 0.3));
-        }
-
-        
-        
-        .input-icon.active {
-            opacity: 1;
-            animation: bounce 1s ease;
-        }
-        
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(-50%) translateX(-50%);}
-            40% {transform: translateY(-55%) translateX(-50%);}
-            60% {transform: translateY(-53%) translateX(-50%);}
-        }
-        
-        .bg-gradient-radial {
-            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
-        }
-        
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            transform: translateX(400px);
-            transition: transform 0.3s ease-out;
-        }
-        
-        .notification.show {
-            transform: translateX(0);
-        }
-        
-        .blood-cell {
+        .left-orb {
             position: absolute;
             border-radius: 50%;
-            background: rgba(185, 28, 28, 0.1);
-            animation: float 15s infinite linear;
-            z-index: 0;
+            background: rgba(255,255,255,0.06);
+            animation: pulse-orb 4s ease-in-out infinite;
         }
-        
-        /* New hover effects */
-        .btn-social {
-            transition: all 0.3s ease;
+        @keyframes pulse-orb {
+            0%, 100% { transform: scale(1); opacity: 0.06; }
+            50% { transform: scale(1.08); opacity: 0.1; }
+        }
+
+        .brand-logo {
+            width: 64px; height: 64px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 3px solid rgba(255,255,255,0.3);
+            margin-bottom: 14px;
+            animation: pulse-glow-white 2s infinite;
+            position: relative; z-index: 1;
+        }
+        @keyframes pulse-glow-white {
+            0%   { box-shadow: 0 0 8px rgba(255,255,255,0.2); }
+            50%  { box-shadow: 0 0 24px rgba(255,255,255,0.5), 0 0 40px rgba(255,255,255,0.2); }
+            100% { box-shadow: 0 0 8px rgba(255,255,255,0.2); }
+        }
+
+        .brand-tagline {
+            font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.5); margin-bottom: 8px;
+            position: relative; z-index: 1;
+        }
+        .brand-name {
+            font-size: 42px; font-weight: 800; color: white;
+            line-height: 1; margin-bottom: 10px;
+            position: relative; z-index: 1;
+        }
+        .brand-desc {
+            font-size: 13px; color: rgba(255,255,255,0.65);
+            text-align: center; line-height: 1.6; max-width: 260px;
+            position: relative; z-index: 1;
+        }
+
+        .icon-stage {
+            margin-top: 16px; width: 110px; height: 110px;
+            position: relative; z-index: 1;
+        }
+        .icon-stage .input-icon {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .icon-stage .input-icon.active { opacity: 1; animation: bounce-icon 0.6s ease; }
+        @keyframes bounce-icon {
+            0%, 100% { transform: translate(-50%, -50%); }
+            40% { transform: translate(-50%, calc(-50% - 8px)); }
+            60% { transform: translate(-50%, calc(-50% - 5px)); }
+        }
+        .email-icon { width: 80px; height: 80px; }
+        .password-icon { width: 120px; height: 110px; }
+
+        .stat-pill {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 999px;
+            padding: 6px 14px; color: white;
+            font-size: 12px; font-weight: 500;
+            position: relative; z-index: 1;
+            backdrop-filter: blur(4px);
+        }
+
+        .right-panel {
+            flex: 1;
+            height: 100vh;
+            background: linear-gradient(to bottom, #fecaca, #fee2e2, #fef2f2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 44px;
             position: relative;
             overflow: hidden;
         }
-        
-        .btn-social:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 20px rgba(185, 28, 28, 0.2);
+
+        .right-orb {
+            position: absolute; border-radius: 50%;
+            background: rgba(185,28,28,0.06);
+            pointer-events: none;
+            animation: pulse-glow 3s ease-in-out infinite;
         }
-        
-        .btn-social::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
+        @keyframes pulse-glow {
+            0%   { box-shadow: 0 0 5px rgba(185,28,28,0.2); }
+            50%  { box-shadow: 0 0 20px rgba(185,28,28,0.4); }
+            100% { box-shadow: 0 0 5px rgba(185,28,28,0.2); }
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fff7f7 100%);
+            border-radius: 20px;
+            padding: 28px 30px;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 16px 40px rgba(185,28,28,0.1);
+            animation: slideUp 0.7s ease-out forwards;
+            opacity: 0; transform: translateY(20px);
+            width: 100%; max-width: 420px;
+        }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+        .input-field {
             width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: all 0.5s;
-        }
-        
-        .btn-social:hover::before {
-            left: 100%;
-        }
-        
-        .icon-hover {
+            padding: 11px 11px 11px 42px;
+            border: 1px solid #fca5a5;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px; background: white; color: #374151;
             transition: all 0.3s ease;
         }
-        
-        .icon-hover:hover {
-            transform: scale(1.2) rotate(5deg);
-            color: #b91c1c;
+        .input-field:focus {
+            outline: none; border-color: #b91c1c;
+            box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
         }
-        
-        .forgot-link {
+        .input-wrapper { position: relative; }
+        .input-icon-left {
+            position: absolute; left: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: #b91c1c; font-size: 13px; pointer-events: none;
+        }
+        .input-icon-right {
+            position: absolute; right: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af; cursor: pointer; transition: color 0.2s;
+        }
+        .input-icon-right:hover { color: #b91c1c; }
+
+        .btn-login {
+            width: 100%; padding: 12px;
+            background: linear-gradient(to right, #8B0000, #b91c1c, #991b1b);
+            color: white; font-family: 'Poppins', sans-serif;
+            font-size: 14px; font-weight: 700;
+            border: none; border-radius: 12px; cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
+            box-shadow: 0 6px 20px rgba(185,28,28,0.35);
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        
-        .forgot-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: #b91c1c;
-            transition: width 0.3s ease;
+        .btn-login::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s;
         }
-        
-        .forgot-link:hover::after {
-            width: 100%;
+        .btn-login:hover::before { left: 100%; }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(185,28,28,0.45); }
+
+        .btn-signup {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 10px;
+            background: transparent; color: #b91c1c;
+            font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+            border: 2px solid #b91c1c; border-radius: 12px;
+            text-decoration: none; transition: all 0.3s ease;
+            position: relative; overflow: hidden;
         }
-        
-        .remember-check {
-            accent-color: #b91c1c;
-            transition: all 0.3s ease;
+        .btn-signup::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(185,28,28,0.06), transparent);
+            transition: left 0.4s;
         }
-        
-        .remember-check:hover {
-            transform: scale(1.2);
+        .btn-signup:hover::before { left: 100%; }
+        .btn-signup:hover { background: #b91c1c; color: white; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(185,28,28,0.3); }
+
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+            color: #d1d5db; font-size: 12px; margin: 12px 0;
         }
-        
-        .pulse-icon {
-            animation: pulse-icon 2s infinite;
+        .divider::before, .divider::after {
+            content: ''; flex: 1; height: 1px; background: #fca5a5;
         }
-        
-        @keyframes pulse-icon {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
+
+        .alert-success {
+            background: #f0fdf4; border: 1px solid #86efac;
+            color: #15803d; border-radius: 12px; padding: 12px 16px;
+            font-size: 13px; display: flex; align-items: center; gap: 8px;
+        }
+        .alert-error {
+            background: #fff1f2; border: 1px solid #fca5a5;
+            color: #b91c1c; border-radius: 12px; padding: 12px 16px; font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; overflow: auto; }
+            .left-panel { width: 100%; height: auto; padding: 32px 24px; }
+            .icon-stage { display: none; }
+            .right-panel { height: auto; overflow-y: auto; padding: 32px 24px; align-items: center; }
+            .login-card { max-width: 100%; }
         }
     </style>
 </head>
-<body class="text-gray-800 font-sans">
+<body>
 
-    <!-- Animated blood cells in background -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-20 left-10 w-20 h-20 bg-[#b91c1c] opacity-10 rounded-full pulse-glow"></div>
-        <div class="absolute bottom-40 right-20 w-16 h-16 bg-[#b91c1c] opacity-10 rounded-full pulse-glow" style="animation-delay: 0.5s;"></div>
-        <div class="absolute top-1/3 right-1/4 w-24 h-24 bg-[#b91c1c] opacity-10 rounded-full pulse-glow" style="animation-delay: 1s;"></div>
-        <div class="absolute bg-gradient-radial w-full h-full"></div>
-        
-        <!-- Blood cells will be generated by JavaScript -->
-    </div>
+    <div class="left-panel">
+        <div class="left-orb" style="width:220px;height:220px;top:10%;left:-60px;"></div>
+        <div class="left-orb" style="width:160px;height:160px;bottom:15%;right:-40px;animation-delay:1.5s;"></div>
+        <div class="left-orb" style="width:100px;height:100px;top:55%;left:30%;animation-delay:0.8s;"></div>
 
-    <!-- Navbar -->
-    <nav class="w-full flex justify-between items-center px-8 py-4 bg-white/90 backdrop-blur-sm z-10 relative shadow-md">
-        <!-- Logo -->
-        <div class="flex items-center gap-2">
-            <div class="w-10 h-10 bg-[#b91c1c] flex items-center justify-center rounded-full pulse-glow">
-                <img src="/gallery/character.png" alt="PulsePoint Logo" class="h-6 w-6 object-contain">
-            </div>
-            <span class="font-bold text-2xl text-[#b91c1c]">PulsePoint</span>
+        <div class="brand-logo">
+            <img src="/gallery/character.png" alt="B.A.S.I.C Logo" style="width:42px;height:42px;object-fit:contain;">
         </div>
 
-        <!-- Nav links with icons -->
-        <div class="hidden md:flex gap-6 items-center">
-            <a href="{{ url('/') }}" class="nav-link hover:text-[#b91c1c] font-medium flex items-center gap-2">
-                <i class="fas fa-home icon-hover"></i> Home
-            </a>
-        
-        </div>
-    </nav>
+        <p class="brand-tagline">Blood Administration System</p>
+        <h1 class="brand-name">B.A.S.I.C</h1>
+        <p class="brand-desc">
+            Bridging donors and healthcare — managing blood supply, schedules, and inventory in real time.
+        </p>
 
-   <!-- Login Section -->
-<div class="flex items-center justify-center min-h-screen py-8 z-10 relative px-4">
-    <div class="login-card rounded-2xl shadow-2xl overflow-hidden p-10 w-full max-w-md slide-up">
-        <div class="text-center mb-8">
-            <div class="flex justify-center mb-4">
-                <div class=" items-center justify-center">
-            
-                </div>
-            </div>
-            <h2 class="text-3xl font-bold text-[#b91c1c] mb-2 flex items-center justify-center gap-2">
-                <i class="fas fa-sign-in-alt"></i> Welcome Back!
-            </h2>
-            <p class="text-gray-600 flex items-center justify-center gap-2">
-                <i class="fas fa-hand-wave"></i> Sign in to your PulsePoint account
-            </p>
-        </div>
-        
-        <!-- Icon container with animated icons -->
-        <div class="icon-container">
-            <img src="/gallery/icneutrallogin.gif" class="input-icon email-icon active" alt="Email icon">
-            <img src="/gallery/charactersamaypassulit.gif" class="input-icon password-icon" alt="Password icon">
+        <div class="icon-stage" id="iconStage">
+            <img src="/gallery/icneutrallogin.gif" class="input-icon email-icon active" alt="Email icon" id="emailIcon">
+            <img src="/gallery/charactersamaypassulit.gif" class="input-icon password-icon" alt="Password icon" id="passwordIcon">
         </div>
 
-        <!-- Flash Message -->
-        @if (session('status'))
-            <div class="bg-green-100 text-green-700 p-4 rounded-lg mb-6 text-sm border-l-4 border-green-500 flex items-center">
-                <i class="fas fa-check-circle mr-2"></i> {{ session('status') }}
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px;position:relative;z-index:1;">
+            <div class="stat-pill">
+                <i class="fas fa-tint" style="color:#fca5a5;font-size:13px;"></i>
+                Blood Management System
             </div>
-        @endif
-
-        <!-- Validation Errors -->
-        @if ($errors->any())
-            <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-6 text-sm border-l-4 border-red-500">
-                <div class="flex items-center">
-                    <i class="fas fa-exclamation-circle mr-2"></i>
-                    <span>Please fix the following errors:</span>
-                </div>
-                <ul class="mt-2 ml-5 list-disc">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+            <div class="stat-pill">
+                <i class="fas fa-shield-alt" style="color:#fca5a5;font-size:13px;"></i>
+                For thesis purposes only
             </div>
-        @endif
-
-        <!-- Form -->
-        <form method="POST" action="{{ route('login') }}" class="space-y-6">
-            @csrf
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-[#b91c1c]">
-                    <i class="far fa-envelope text-lg"></i>
-                </div>
-                <input type="email" name="email" placeholder="Email address"
-                       class="w-full pl-12 pr-4 py-4 input-field focus:outline-none rounded-lg" required />
-                <div class="absolute right-3 top-4 text-gray-400">
-                    <i class="fas fa-user-circle"></i>
-                </div>
-            </div>
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-[#b91c1c]">
-                    <i class="fas fa-lock text-lg"></i>
-                </div>
-                <input type="password" name="password" placeholder="Password"
-                       class="w-full pl-12 pr-4 py-4 input-field focus:outline-none rounded-lg" required />
-                <div class="absolute right-3 top-4 text-gray-400">
-                    <i class="fas fa-eye-slash cursor-pointer" id="togglePassword"></i>
-                </div>
-            </div>
-
-           
-
-            <button type="submit"
-                    class="w-full py-4 btn-login text-white rounded-xl font-semibold text-lg hover-scale flex items-center justify-center gap-2">
-                <i class="fas fa-sign-in-alt"></i> Log In
-            </button>
-        </form>
-
-        <div class="relative my-6">
-            <div class="absolute inset-0 flex items-center">
-                
-            </div>
-            
-        </div>
-
-       
-
-        
-            <p class="text-gray-600 flex items-center justify-center gap-2">
-                <i class="fas fa-user-plus"></i> Don't have an account?
-            </p>
-            <a href="{{ route('signup.form') }}" class="inline-block mt-3 px-6 py-3 border-2 border-[#b91c1c] text-[#b91c1c] rounded-xl font-semibold hover:bg-[#b91c1c] hover:text-white transition-all duration-300 hover-scale flex items-center justify-center gap-2">
-                <i class="fas fa-user-edit"></i> Create Account
-            </a>
         </div>
     </div>
-</div>
 
-<!-- Footer -->
-<footer class="text-center py-6 text-gray-600 text-sm relative z-10">
-    <div class="flex justify-center gap-6 mb-4">
-        <a href="#" class="icon-hover"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="icon-hover"><i class="fab fa-twitter"></i></a>
-        <a href="#" class="icon-hover"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="icon-hover"><i class="fab fa-linkedin-in"></i></a>
+    <div class="right-panel">
+        <div class="right-orb" style="width:180px;height:180px;top:-40px;right:-40px;"></div>
+        <div class="right-orb" style="width:120px;height:120px;bottom:60px;left:-30px;animation-delay:1s;"></div>
+
+        <a href="{{ url('/') }}"
+           style="position:absolute;top:20px;right:24px;
+                  display:inline-flex;align-items:center;gap:7px;
+                  font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;
+                  color:#b91c1c;background:white;
+                  border:1.5px solid #fca5a5;border-radius:999px;
+                  padding:7px 16px;text-decoration:none;
+                  box-shadow:0 2px 8px rgba(185,28,28,0.1);
+                  transition:all 0.2s ease;z-index:10;"
+           onmouseover="this.style.background='#b91c1c';this.style.color='white';this.style.borderColor='#b91c1c';this.style.boxShadow='0 4px 14px rgba(185,28,28,0.3)';"
+           onmouseout="this.style.background='white';this.style.color='#b91c1c';this.style.borderColor='#fca5a5';this.style.boxShadow='0 2px 8px rgba(185,28,28,0.1)';">
+            <i class="fas fa-home" style="font-size:11px;"></i> Home
+        </a>
+
+        <div class="login-card">
+            <div style="margin-bottom:18px;">
+                <p style="font-size:11px;color:#9ca3af;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Welcome back</p>
+                <h2 style="font-size:22px;font-weight:800;color:#b91c1c;line-height:1.2;">
+                    Sign in to your<br>account
+                </h2>
+                <p style="font-size:12px;color:#6b7280;margin-top:6px;">Enter your credentials to continue.</p>
+            </div>
+
+            @if(session('status'))
+                <div class="alert-success" style="margin-bottom:16px;">
+                    <i class="fas fa-check-circle"></i> {{ session('status') }}
+                </div>
+            @endif
+
+            @if($errors->any())
+                <div class="alert-error" style="margin-bottom:16px;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-weight:600;">
+                        <i class="fas fa-exclamation-circle"></i> Please fix the following:
+                    </div>
+                    <ul style="list-style:disc;padding-left:20px;margin-top:4px;">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+
+                <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon-left"></i>
+                        <input type="email" name="email" placeholder="Email address"
+                               class="input-field" id="emailInput" value="{{ old('email') }}" required>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon-left"></i>
+                        <input type="password" name="password" placeholder="Password"
+                               class="input-field" id="passwordInput" required>
+                        <i class="fas fa-eye-slash input-icon-right" id="togglePassword"></i>
+                    </div>
+
+                    <div style="margin-top:4px;">
+                        <label style="display:block;font-size:12px;font-weight:600;color:#b91c1c;margin-bottom:6px;">
+                            Verification
+                        </label>
+
+                        <div style="margin-bottom:8px;">
+                            {!! app('captcha')->display() !!}
+                        </div>
+
+                        @error('g-recaptcha-response')
+                            <div style="font-size:12px;color:#b91c1c;margin-top:4px;">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </button>
+            </form>
+
+            <div style="margin-top:12px;">
+                <button type="button" onclick="toggleSample()" id="sampleToggle"
+                    style="width:100%;display:flex;align-items:center;gap:8px;
+                           background:linear-gradient(135deg,#fff1f2,#ffe4e6);
+                           border:1px dashed #fca5a5;border-radius:12px;
+                           padding:11px 16px;cursor:pointer;
+                           font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
+                           color:#b91c1c;transition:all 0.2s ease;">
+                    <i class="fas fa-flask" style="font-size:13px;"></i>
+                    <span style="flex:1;text-align:left;">Demo / Sample Accounts</span>
+                    <i class="fas fa-chevron-down" id="sampleChevron" style="font-size:11px;transition:transform 0.3s;"></i>
+                </button>
+
+                <div id="samplePanel" style="display:none;margin-top:8px;border-radius:14px;overflow:hidden;border:1px solid #fecaca;">
+                    <div style="padding:12px 14px;background:#fff7f7;border-bottom:1px solid #fecaca;">
+                        <div style="margin-bottom:8px;">
+                            <span style="display:inline-flex;align-items:center;gap:5px;
+                                         background:linear-gradient(135deg,#b91c1c,#991b1b);
+                                         color:white;font-size:11px;font-weight:700;
+                                         padding:3px 10px;border-radius:999px;">
+                                <i class="fas fa-user-md" style="font-size:10px;"></i> Healthcare
+                            </span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:5px;">
+                            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;">
+                                <i class="fas fa-envelope" style="color:#b91c1c;width:14px;flex-shrink:0;"></i>
+                                <span style="font-family:monospace;background:#fee2e2;padding:2px 8px;border-radius:6px;color:#b91c1c;font-weight:600;flex:1;">hcworker1&#64;gmail.com</span>
+                                <button type="button" onclick="fillLogin('hcworker1@gmail.com','pass1234')"
+                                    style="flex-shrink:0;font-size:11px;font-family:'Poppins',sans-serif;
+                                           font-weight:600;color:#b91c1c;background:white;
+                                           border:1px solid #fca5a5;border-radius:8px;
+                                           padding:4px 12px;cursor:pointer;transition:all 0.2s;"
+                                    onmouseover="this.style.background='#b91c1c';this.style.color='white';"
+                                    onmouseout="this.style.background='white';this.style.color='#b91c1c';">
+                                    Use
+                                </button>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;">
+                                <i class="fas fa-lock" style="color:#b91c1c;width:14px;flex-shrink:0;"></i>
+                                <span style="font-family:monospace;background:#fee2e2;padding:2px 8px;border-radius:6px;color:#b91c1c;font-weight:600;">pass1234</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="padding:12px 14px;background:#fffbfb;">
+                        <div style="margin-bottom:8px;">
+                            <span style="display:inline-flex;align-items:center;gap:5px;
+                                         background:linear-gradient(135deg,#dc2626,#b91c1c);
+                                         color:white;font-size:11px;font-weight:700;
+                                         padding:3px 10px;border-radius:999px;">
+                                <i class="fas fa-hand-holding-heart" style="font-size:10px;"></i> Donor
+                            </span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:5px;">
+                            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;">
+                                <i class="fas fa-envelope" style="color:#b91c1c;width:14px;flex-shrink:0;"></i>
+                                <span style="font-family:monospace;background:#fee2e2;padding:2px 8px;border-radius:6px;color:#b91c1c;font-weight:600;flex:1;">donor1&#64;gmail.com</span>
+                                <button type="button" onclick="fillLogin('donor1@gmail.com','pass1234')"
+                                    style="flex-shrink:0;font-size:11px;font-family:'Poppins',sans-serif;
+                                           font-weight:600;color:#b91c1c;background:white;
+                                           border:1px solid #fca5a5;border-radius:8px;
+                                           padding:4px 12px;cursor:pointer;transition:all 0.2s;"
+                                    onmouseover="this.style.background='#b91c1c';this.style.color='white';"
+                                    onmouseout="this.style.background='white';this.style.color='#b91c1c';">
+                                    Use
+                                </button>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;">
+                                <i class="fas fa-lock" style="color:#b91c1c;width:14px;flex-shrink:0;"></i>
+                                <span style="font-family:monospace;background:#fee2e2;padding:2px 8px;border-radius:6px;color:#b91c1c;font-weight:600;">pass1234</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider">or</div>
+
+            <div style="text-align:center;margin-bottom:6px;">
+                <p style="font-size:12px;color:#6b7280;margin-bottom:8px;">
+                    <i class="fas fa-user-plus" style="color:#b91c1c;margin-right:4px;"></i>
+                    Don't have an account?
+                </p>
+                <a href="{{ route('signup.form') }}" class="btn-signup">
+                    <i class="fas fa-user-edit"></i> Create Account
+                </a>
+            </div>
+        </div>
+
+        <p style="margin-top:12px;font-size:11px;color:#9ca3af;text-align:left;max-width:400px;">
+            © 2025 B.A.S.I.C · All rights reserved ·
+            <span style="color:#b91c1c;font-weight:600;">For thesis purposes only</span>
+        </p>
     </div>
-    <p>© 2024 PulsePoint. All rights reserved.</p>
-</footer>
 
-<!-- Notification -->
-<div id="notification" class="notification bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
-    <i class="fas fa-check-circle mr-2"></i>
-    <span id="notificationText">Action completed successfully!</span>
-</div>
+    @include('partials.chat')
+
+    {!! app('captcha')->renderJs() !!}
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const emailInput = document.querySelector('input[name="email"]');
-  const passwordInput = document.querySelector('input[name="password"]');
-  const emailIcon = document.querySelector('.email-icon');
-  const passwordIcon = document.querySelector('.password-icon');
-  const togglePassword = document.getElementById('togglePassword');
-  
-  // Create animated blood cells in background
-  createBloodCells();
-  
-  // Slide-up animation for login card
-  const loginCard = document.querySelector('.slide-up');
-  setTimeout(() => {
-    loginCard.style.opacity = '1';
-    loginCard.style.transform = 'translateY(0)';
-  }, 100);
-  
-  // Switch to email icon when email input is focused
-  emailInput.addEventListener('focus', function() {
-    emailIcon.classList.add('active');
-    passwordIcon.classList.remove('active');
-  });
-  
-  // Switch to password icon when password input is focused
-  passwordInput.addEventListener('focus', function() {
-    emailIcon.classList.remove('active');
-    passwordIcon.classList.add('active');
-  });
-  
-  // If user goes back to email input, switch icon again
-  emailInput.addEventListener('blur', function() {
-    if (passwordInput !== document.activeElement) {
-      emailIcon.classList.add('active');
-      passwordIcon.classList.remove('active');
+document.addEventListener('DOMContentLoaded', function () {
+    const emailInput    = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const emailIcon     = document.getElementById('emailIcon');
+    const passwordIcon  = document.getElementById('passwordIcon');
+    const togglePw      = document.getElementById('togglePassword');
+
+    function showEmail() {
+        emailIcon.classList.add('active');
+        passwordIcon.classList.remove('active');
     }
-  });
-  
-  // Toggle password visibility
-  togglePassword.addEventListener('click', function() {
-    if (passwordInput.type === 'password') {
-      passwordInput.type = 'text';
-      this.classList.remove('fa-eye-slash');
-      this.classList.add('fa-eye');
-    } else {
-      passwordInput.type = 'password';
-      this.classList.remove('fa-eye');
-      this.classList.add('fa-eye-slash');
+    function showPassword() {
+        passwordIcon.classList.add('active');
+        emailIcon.classList.remove('active');
     }
-  });
-  
-  // Function to create floating blood cells in background
-  function createBloodCells() {
-    const container = document.querySelector('.fixed.inset-0');
-    const cellCount = 12;
-    
-    for (let i = 0; i < cellCount; i++) {
-      const cell = document.createElement('div');
-      cell.classList.add('blood-cell');
-      
-      // Random properties for each cell
-      const size = Math.random() * 40 + 10;
-      const left = Math.random() * 100;
-      const animationDelay = Math.random() * 15;
-      const animationDuration = Math.random() * 20 + 15;
-      
-      cell.style.width = `${size}px`;
-      cell.style.height = `${size}px`;
-      cell.style.left = `${left}%`;
-      cell.style.animationDelay = `${animationDelay}s`;
-      cell.style.animationDuration = `${animationDuration}s`;
-      
-      container.appendChild(cell);
+
+    emailInput.addEventListener('focus', showEmail);
+    passwordInput.addEventListener('focus', showPassword);
+    emailInput.addEventListener('blur', function () {
+        if (document.activeElement !== passwordInput) showEmail();
+    });
+
+    togglePw.addEventListener('click', function () {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            this.classList.replace('fa-eye-slash', 'fa-eye');
+        } else {
+            passwordInput.type = 'password';
+            this.classList.replace('fa-eye', 'fa-eye-slash');
+        }
+    });
+
+    window.fillLogin = function (email, password) {
+        emailInput.value = email;
+        passwordInput.value = password;
+        passwordInput.dispatchEvent(new Event('focus'));
+        [emailInput, passwordInput].forEach(el => {
+            el.style.borderColor = '#22c55e';
+            el.style.boxShadow = '0 0 0 3px rgba(34,197,94,0.15)';
+            setTimeout(() => {
+                el.style.borderColor = '';
+                el.style.boxShadow = '';
+            }, 1200);
+        });
+    };
+
+    window.toggleSample = function () {
+        const panel = document.getElementById('samplePanel');
+        const chevron = document.getElementById('sampleChevron');
+        const isOpen = panel.style.display !== 'none';
+        panel.style.display = isOpen ? 'none' : 'block';
+        chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    };
+
+    const container = document.querySelector('.right-panel');
+    for (let i = 0; i < 8; i++) {
+        const cell = document.createElement('div');
+        const size = Math.random() * 30 + 8;
+        Object.assign(cell.style, {
+            position: 'absolute',
+            width: size + 'px',
+            height: size + 'px',
+            borderRadius: '50%',
+            background: 'rgba(185,28,28,0.06)',
+            left: Math.random() * 90 + '%',
+            top: Math.random() * 90 + '%',
+            pointerEvents: 'none',
+            animation: `pulse-glow ${Math.random() * 4 + 3}s ease-in-out infinite`,
+            animationDelay: Math.random() * 3 + 's',
+            zIndex: '0',
+        });
+        container.appendChild(cell);
     }
-  }
-  
-  // Add hover effects to interactive elements
-  const hoverElements = document.querySelectorAll('.hover-scale');
-  
-  hoverElements.forEach(element => {
-    element.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateY(-5px) scale(1.02)';
-    });
-    
-    element.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateY(0) scale(1)';
-    });
-  });
-  
-  // Add effects to social buttons
-  const socialButtons = document.querySelectorAll('.btn-social');
-  socialButtons.forEach(button => {
-    button.addEventListener('mouseenter', function() {
-      this.querySelector('i').style.transform = 'scale(1.2)';
-    });
-    
-    button.addEventListener('mouseleave', function() {
-      this.querySelector('i').style.transform = 'scale(1)';
-    });
-  });
 });
 </script>
-        
 </body>
 </html>

@@ -12,6 +12,7 @@ class Donor extends Model
     protected $table = 'donors';
 
     protected $fillable = [
+        'user_id',
         'name',
         'contact_number',
         'email',
@@ -21,4 +22,18 @@ class Donor extends Model
         'blood_type',
         'last_donated',
     ];
+
+    // ✅ Relationship
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function donations()
+{
+    return $this->hasMany(Donation::class);
 }
+
+
+}
+

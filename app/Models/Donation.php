@@ -9,24 +9,23 @@ class Donation extends Model
 {
     use HasFactory;
 
-    // Kung table name mo ay "donations", optional na ito
-    protected $table = 'donations';
-
     protected $fillable = [
         'donor_id',
-        'hospital_id',
         'blood_type',
+        'donated_at',
         'quantity',
+        'expiry_date',
+        'hospital_id',
+        'hospital_name',
     ];
 
-    // Relationships
+    protected $casts = [
+        'donated_at' => 'datetime',
+        'expiry_date' => 'datetime',
+    ];
+
     public function donor()
     {
-        return $this->belongsTo(Donor::class);
-    }
-
-    public function hospital()
-    {
-        return $this->belongsTo(Hospital::class);
+        return $this->belongsTo(\App\Models\Donor::class, 'donor_id');
     }
 }
